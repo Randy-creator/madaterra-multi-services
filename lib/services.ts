@@ -18,8 +18,8 @@ export const services: Service[] = [
     titre: "Agence immobilière",
     resume: "Achat, vente, location et gestion de biens.",
     icone: Building2,
-    image: "/images/immobilier.jpg",
-    imageAlt: "Maison entourée de verdure à Madagascar",
+    image: "/images/maison.jpg",
+    imageAlt: "Maison lumineuse entourée de verdure",
     prestations: [
       "Achat et vente de biens",
       "Location et sous-location",
@@ -33,8 +33,8 @@ export const services: Service[] = [
     titre: "Assistance administrative",
     resume: "Vos dossiers et démarches, préparés et suivis.",
     icone: FileText,
-    image: "/images/administratif.jpg",
-    imageAlt: "Documents administratifs organisés sur un bureau",
+    image: "/images/bureau.jpg",
+    imageAlt: "Espace de travail organisé pour le suivi de dossiers",
     prestations: [
       "Préparation et constitution de dossiers",
       "Traitement et suivi des dossiers",
@@ -48,8 +48,8 @@ export const services: Service[] = [
     titre: "Transport et logistique",
     resume: "Marchandises et personnes, sur la route.",
     icone: Truck,
-    image: "/images/transport.jpg",
-    imageAlt: "Route traversant un paysage de campagne",
+    image: "/images/route.jpg",
+    imageAlt: "Route ouverte traversant un paysage",
     prestations: [
       "Transport routier de marchandises",
       "Transport de personnes",
@@ -62,8 +62,8 @@ export const services: Service[] = [
     titre: "Produits locaux",
     resume: "De la collecte à la livraison aux professionnels.",
     icone: Sprout,
-    image: "/images/produits.jpg",
-    imageAlt: "Produits agricoles locaux frais",
+    image: "/images/produits2.jpg",
+    imageAlt: "Assortiment de produits frais locaux",
     prestations: [
       "Collecte et achat de produits agricoles et artisanaux",
       "Stockage et distribution",

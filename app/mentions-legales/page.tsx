@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { FileText } from "lucide-react";
-import { Feuille, Spirale } from "@/components/Decorations";
-import { CarteMadagascar } from "@/components/Illustrations";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -23,12 +21,8 @@ const mentions = [
 
 export default function MentionsLegalesPage() {
   return (
-    <section className="relative w-full overflow-hidden px-5 py-14 md:px-8 md:py-20">
-      <Feuille className="flottement pointer-events-none absolute -top-20 -right-20 h-80 w-80 text-foret" />
-      <Spirale className="flottement-lent pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 text-foret" />
-      <CarteMadagascar className="pointer-events-none absolute top-10 right-6 hidden h-80 text-foret opacity-20 lg:block" />
-
-      <div className="relative mx-auto w-full max-w-5xl animate-glisser-droite">
+    <section className="py-14 md:py-20">
+      <div className="container-site max-w-4xl animate-glisser-droite">
         <span className="inline-flex rounded-full bg-sauge-pale p-3 text-foret">
           <FileText strokeWidth={1.5} aria-hidden="true" />
         </span>
@@ -37,7 +31,7 @@ export default function MentionsLegalesPage() {
           Informations relatives à l&apos;éditeur et à l&apos;hébergement de ce site.
         </p>
 
-        <dl className="mt-10 divide-y divide-sauge-pale rounded-[2rem] border border-sauge-pale bg-ivoire px-6 transition-shadow duration-500 hover:shadow-md md:px-10">
+        <dl className="mt-10 divide-y divide-sauge-pale rounded-[2rem] border border-sauge-pale bg-ivoire px-6 md:px-10">
           {mentions.map(([titre, valeur]) => (
             <div
               key={titre}
