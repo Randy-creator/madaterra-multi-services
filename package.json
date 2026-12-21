@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "verifier": "npm run typecheck && npm run lint && npm run build"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
@@ -24,5 +26,9 @@
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "description": "Site vitrine de MADATERRA IMMO SERVICE & TRANSPORT (Antananarivo, Madagascar).",
+  "engines": {
+    "node": ">=20.9"
   }
 }
