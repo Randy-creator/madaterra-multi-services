@@ -15,6 +15,10 @@
   --font-sans: var(--font-figtree), sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--color-sauge);
   color: var(--color-encre);
@@ -29,6 +33,11 @@ h3 {
   line-height: 1.1;
 }
 
+::selection {
+  background: #d5ddcb;
+  color: #23241f;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-encre);
   outline-offset: 3px;
@@ -37,4 +46,83 @@ h3 {
 .blob {
   border-radius: 38% 8% 8% 8% / 30% 8% 8% 8%;
   overflow: hidden;
+}
+
+.blob-soft {
+  border-radius: 60% 40% 45% 55% / 45% 45% 55% 55%;
+  overflow: hidden;
+}
+
+.arch {
+  border-radius: 999px 999px 1.5rem 1.5rem;
+  overflow: hidden;
+}
+
+@keyframes flotter {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes derive {
+  0%,
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(6px, -6px) rotate(6deg);
+  }
+}
+
+.flottement {
+  animation: flotter 7s ease-in-out infinite;
+}
+
+.flottement-lent {
+  animation: derive 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .flottement,
+  .flottement-lent,
+  .animate-monter,
+  .animate-apparaitre {
+    animation: none;
+  }
+}
+
+@keyframes monter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-monter {
+  animation: monter 600ms ease-out both;
+}
+
+.animate-apparaitre {
+  animation: apparaitre 800ms ease-out both;
 }

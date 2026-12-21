@@ -9,6 +9,8 @@ export const site = {
   email: "À COMPLÉTER",
 } as const;
 
+export const annee = new Date().getFullYear();
+
 export const navigation = [
   { href: "/", label: "Accueil" },
   { href: "/services", label: "Services" },

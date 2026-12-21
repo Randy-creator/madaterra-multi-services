@@ -32,8 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fr"
       className={`${figtree.variable} ${grandstander.variable}`}
     >
-      <body className="p-2 font-sans text-encre antialiased md:p-4">
-        <div className="overflow-hidden rounded-[2rem] bg-creme">
+      <body className="min-h-screen p-2 font-sans text-encre antialiased md:p-4">
+        <div className="rounded-[2rem] bg-creme">
           <Header />
           <main>{children}</main>
           <Footer />
