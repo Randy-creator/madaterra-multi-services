@@ -1,3 +1,5 @@
+import { Mail, MapPin, Phone } from "lucide-react";
+
 export const site = {
   nom: "MADATERRA IMMO SERVICE & TRANSPORT",
   court: "MADATERRA",
@@ -16,4 +18,10 @@ export const navigation = [
   { href: "/services", label: "Services" },
   { href: "/a-propos", label: "À propos" },
   { href: "/contact", label: "Contact" },
+] as const;
+
+export const coordonnees = [
+  { libelle: "Adresse", valeur: site.adresse, icone: MapPin },
+  { libelle: "Téléphone", valeur: site.telephone, icone: Phone },
+  { libelle: "E-mail", valeur: site.email, icone: Mail },
 ] as const;
