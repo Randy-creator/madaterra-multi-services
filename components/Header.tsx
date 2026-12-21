@@ -14,9 +14,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-2 z-40 w-full px-2 md:top-4 md:px-4">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-sauge-pale bg-creme/95 px-3 py-2 shadow-sm backdrop-blur-md transition-all duration-500 md:px-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-[1.75rem] border border-sauge-pale bg-creme/95 px-3 py-2 shadow-sm backdrop-blur-md transition-all duration-500 md:px-4">
         <Link href="/" className="group flex items-center gap-3" onClick={fermer}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foret font-titre text-lg font-bold text-white transition-transform duration-500 group-hover:rotate-6">
+          <span className="flex h-10 w-10 items-center justify-center rounded-[1.1rem] bg-foret font-titre text-lg font-bold text-white transition-transform duration-500 group-hover:rotate-6">
             M
           </span>
           <span className="font-titre text-lg font-bold text-foret transition-colors duration-300 group-hover:text-argile md:text-xl">
@@ -40,7 +40,7 @@ export default function Header() {
                 aria-current={actif ? "page" : undefined}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
                   actif
-                    ? "bg-foret text-white"
+                    ? "bg-foret text-white shadow-sm"
                     : "text-encre hover:bg-sauge-pale hover:text-foret"
                 }`}
               >

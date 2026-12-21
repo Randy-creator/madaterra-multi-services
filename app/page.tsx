@@ -26,7 +26,7 @@ export default function Accueil() {
             <h1 className="max-w-3xl text-5xl leading-[1.06] md:text-7xl">
               Vos biens, vos démarches et vos produits, bien accompagnés
             </h1>
-            <p className="mt-6 max-w-2xl text-xl text-encre/85">
+            <p className="mt-6 max-w-xl text-lg text-encre/85">
               Immobilier, assistance administrative, transport et produits
               locaux à Madagascar.
             </p>
@@ -34,7 +34,7 @@ export default function Accueil() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/services"
-                className="group inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-4 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+                className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
               >
                 Voir nos services
                 <ArrowUpRight
@@ -45,7 +45,7 @@ export default function Accueil() {
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-foret px-7 py-4 font-medium text-foret transition-all duration-500 hover:-translate-y-0.5 hover:bg-sauge-pale"
+                className="inline-flex items-center gap-2 rounded-xl border border-foret px-6 py-3.5 font-medium text-foret transition-all duration-500 hover:-translate-y-0.5 hover:bg-sauge-pale"
               >
                 Nous contacter
               </Link>
@@ -64,7 +64,7 @@ export default function Accueil() {
           </div>
 
           <div className="relative animate-glisser-gauche">
-            <div className="relative aspect-[5/6] overflow-hidden rounded-[2rem] bg-sauge-pale">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sauge-pale">
               <Image
                 src="/images/hero2.jpg"
                 alt="Paysage et lumière chaude de Madagascar"
@@ -85,7 +85,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="bg-sauge py-20 md:py-32">
+      <section className="surface-pointillee bg-sauge py-20 md:py-32">
         <div className="container-site">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionIntro
@@ -109,7 +109,7 @@ export default function Accueil() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service, index) => (
               <div key={service.slug} className={`animate-monter ${["delay-100", "delay-200", "delay-300", "delay-400"][index]}`}>
-                <CarteService service={service} />
+                <CarteService service={service} index={index} />
               </div>
             ))}
           </div>
@@ -143,7 +143,7 @@ export default function Accueil() {
             </div>
             <Link
               href="/a-propos"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-foret px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-foret px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
             >
               Découvrir notre histoire
               <ArrowUpRight
@@ -167,7 +167,7 @@ export default function Accueil() {
               />
               <Link
                 href="/services/produits-locaux"
-                className="group mt-7 inline-flex items-center gap-2 rounded-xl bg-foret px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+                className="group mt-7 inline-flex items-center gap-2 rounded-xl bg-foret px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
               >
                 Découvrir ce service
                 <ArrowUpRight
@@ -177,7 +177,7 @@ export default function Accueil() {
                 />
               </Link>
             </div>
-            <div className="arch relative aspect-[5/6] bg-sauge-pale">
+            <div className="arch relative aspect-[4/5] bg-sauge-pale">
               <Image
                 src="/images/produits2.jpg"
                 alt="Produits frais locaux prêts à la distribution"
@@ -196,7 +196,7 @@ export default function Accueil() {
       >
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
         >
           Nous écrire
           <ArrowUpRight

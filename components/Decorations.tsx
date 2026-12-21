@@ -18,14 +18,14 @@ export function SectionIntro({
   centre?: boolean;
 }) {
   return (
-    <div className={`max-w-3xl ${centre ? "mx-auto text-center" : ""}`}>
+    <div className={`max-w-2xl ${centre ? "mx-auto text-center" : ""}`}>
       {surtitre ? (
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foret">
           {surtitre}
         </p>
       ) : null}
-      <h2 className="text-4xl md:text-5xl">{titre}</h2>
-      {texte ? <p className="mt-4 text-xl text-encre/85">{texte}</p> : null}
+      <h2 className="text-3xl md:text-4xl">{titre}</h2>
+      {texte ? <p className="mt-4 text-lg text-encre/85">{texte}</p> : null}
     </div>
   );
 }
@@ -35,8 +35,8 @@ export function BlocAction({ titre, texte, children }: BlocActionProps) {
     <section className="bg-sauge px-5 py-20 md:px-8 md:py-28">
       <div className="container-site flex flex-col gap-10 rounded-[2rem] bg-ivoire px-6 py-12 md:flex-row md:items-center md:justify-between md:px-14 md:py-16">
         <div className="max-w-2xl">
-          <h2 className="text-4xl md:text-5xl">{titre}</h2>
-          {texte ? <p className="mt-4 text-xl text-encre/85">{texte}</p> : null}
+          <h2 className="text-3xl md:text-4xl">{titre}</h2>
+          {texte ? <p className="mt-4 text-lg text-encre/85">{texte}</p> : null}
         </div>
         <div className="flex flex-wrap gap-3">{children}</div>
       </div>

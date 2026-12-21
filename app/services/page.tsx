@@ -22,8 +22,8 @@ export default function ServicesPage() {
               <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foret">
                 Nos expertises
               </p>
-              <h1 className="text-5xl md:text-7xl">Nos services</h1>
-              <p className="mt-5 max-w-2xl text-xl text-encre/85">
+              <h1 className="text-4xl md:text-6xl">Nos services</h1>
+              <p className="mt-5 max-w-xl text-lg text-encre/85">
                 Quatre domaines d&apos;accompagnement pour répondre aux besoins
                 des particuliers et des professionnels.
               </p>
@@ -39,7 +39,7 @@ export default function ServicesPage() {
                 key={service.slug}
                 className={`animate-monter ${["delay-100", "delay-200", "delay-300", "delay-400"][index]}`}
               >
-                <CarteService service={service} />
+                <CarteService service={service} index={index} />
               </div>
             ))}
           </div>
@@ -79,7 +79,7 @@ export default function ServicesPage() {
       >
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
         >
           Nous contacter
           <ArrowUpRight

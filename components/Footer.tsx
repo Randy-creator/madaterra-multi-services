@@ -23,7 +23,7 @@ export default function Footer() {
             <p className="mt-6 max-w-md text-white/85">{site.description}</p>
             <Link
               href="/contact"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
             >
               Parlons de votre projet
               <ArrowUpRight

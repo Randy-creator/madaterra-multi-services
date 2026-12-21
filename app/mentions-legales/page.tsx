@@ -26,8 +26,8 @@ export default function MentionsLegalesPage() {
         <span className="inline-flex rounded-full bg-sauge-pale p-3 text-foret">
           <FileText strokeWidth={1.5} aria-hidden="true" />
         </span>
-        <h1 className="mt-6 text-5xl md:text-6xl">Mentions légales</h1>
-        <p className="mt-4 max-w-2xl text-xl text-encre/85">
+        <h1 className="mt-6 text-3xl md:text-4xl">Mentions légales</h1>
+        <p className="mt-4 max-w-xl text-lg text-encre/85">
           Informations relatives à l&apos;éditeur et à l&apos;hébergement de ce site.
         </p>
 

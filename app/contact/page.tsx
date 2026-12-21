@@ -30,8 +30,8 @@ export default function ContactPage() {
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foret">
             Contact
           </p>
-          <h1 className="text-5xl md:text-7xl">Nous contacter</h1>
-          <p className="mt-5 max-w-xl text-xl text-encre/85">
+          <h1 className="text-4xl md:text-6xl">Nous contacter</h1>
+          <p className="mt-5 max-w-xl text-lg text-encre/85">
             Décrivez votre besoin. Nous vous répondons avec les informations
             utiles pour avancer.
           </p>
@@ -85,7 +85,7 @@ export default function ContactPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-foret">
             Formulaire
           </p>
-          <h2 className="mt-3 text-4xl md:text-5xl">Envoyer un message</h2>
+          <h2 className="mt-3 text-3xl md:text-4xl">Envoyer un message</h2>
           <p className="mt-3 text-encre/85">
             Renseignez vos coordonnées et votre demande.
           </p>

@@ -10,6 +10,7 @@ import type { Service } from "@/lib/services";
 
 type CarteServiceProps = {
   service: Service;
+  index: number;
 };
 
 const illustrations: Record<string, typeof ImmobilierConnecte> = {
@@ -19,16 +20,19 @@ const illustrations: Record<string, typeof ImmobilierConnecte> = {
   "produits-locaux": ProduitsReseau,
 };
 
-export default function CarteService({ service }: CarteServiceProps) {
+export default function CarteService({ service, index }: CarteServiceProps) {
   const Illustration = illustrations[service.slug] ?? ImmobilierConnecte;
 
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sauge-pale bg-ivoire transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foret hover:shadow-md"
+      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-sauge-pale bg-ivoire transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foret hover:shadow-md"
     >
-      <div className="flex aspect-[16/10] items-center justify-center bg-sauge-pale/50 p-4 text-foret">
-        <Illustration className="h-full w-full max-w-64 transition-transform duration-700 ease-out group-hover:scale-105" />
+      <div className="relative flex aspect-[5/3] items-end justify-start overflow-hidden bg-sauge-pale/50 p-5 text-foret">
+        <span className="absolute top-4 left-5 font-titre text-5xl font-bold text-foret/15">
+          0{index + 1}
+        </span>
+        <Illustration className="relative z-10 h-4/5 w-full max-w-56 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:-translate-y-1" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl text-encre">{service.titre}</h3>

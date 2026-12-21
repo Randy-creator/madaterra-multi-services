@@ -35,10 +35,10 @@ export default function AProposPage() {
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foret">
               À propos
             </p>
-            <h1 className="text-5xl md:text-7xl">
+            <h1 className="text-4xl md:text-6xl">
               Une entreprise locale, plusieurs savoir-faire
             </h1>
-            <div className="mt-6 max-w-xl space-y-4 text-xl text-encre/85">
+            <div className="mt-6 max-w-xl space-y-4 text-lg text-encre/85">
               <p>
                 MADATERRA IMMO SERVICE &amp; TRANSPORT est une société à
                 responsabilité limitée établie à Ambohimangakely, Antananarivo.
@@ -51,7 +51,7 @@ export default function AProposPage() {
             </div>
             <Link
               href="/contact"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
             >
               Nous écrire
               <ArrowUpRight
@@ -63,7 +63,7 @@ export default function AProposPage() {
           </div>
 
           <div className="animate-glisser-gauche">
-            <div className="relative aspect-[5/6] overflow-hidden rounded-[2rem] bg-sauge-pale">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sauge-pale">
               <Image
                 src="/images/hero2.jpg"
                 alt="Paysage malgache sous une lumière chaude"
@@ -129,7 +129,7 @@ export default function AProposPage() {
             </div>
             <Link
               href="/services"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-foret px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-foret px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
             >
               Voir nos services
               <ArrowUpRight
@@ -148,7 +148,7 @@ export default function AProposPage() {
       >
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
         >
           Nous contacter
           <ArrowUpRight
