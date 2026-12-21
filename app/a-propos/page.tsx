@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Compass, HeartHandshake, Leaf, MapPinned } from "lucide-react";
+import {
+  ArrowUpRight,
+  Compass,
+  HeartHandshake,
+  Leaf,
+  MapPinned,
+} from "lucide-react";
 import { BlocAction, Feuille, SectionIntro, Spirale } from "@/components/Decorations";
+import { Baobab, CarteMadagascar, Vanille } from "@/components/Illustrations";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -31,14 +38,18 @@ const engagements = [
 export default function AProposPage() {
   return (
     <>
-      <section className="relative mx-auto max-w-6xl overflow-hidden px-5 py-14 md:px-8 md:py-20">
-        <Spirale className="flottement-lent pointer-events-none absolute -top-24 -left-24 h-80 w-80 text-foret" />
-        <div className="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
+      <section className="relative w-full overflow-hidden px-5 py-14 md:px-8 md:py-20">
+        <Spirale className="flottement-lent pointer-events-none absolute -top-24 -left-24 h-96 w-96 text-foret" />
+        <CarteMadagascar className="pointer-events-none absolute right-4 bottom-8 hidden h-96 text-foret opacity-20 lg:block" />
+
+        <div className="relative mx-auto grid w-full max-w-[90rem] items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="animate-glisser-droite">
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foret">
               À propos
             </p>
-            <h1 className="text-4xl md:text-6xl">Une entreprise locale, plusieurs savoir-faire</h1>
+            <h1 className="text-4xl md:text-6xl">
+              Une entreprise locale, plusieurs savoir-faire
+            </h1>
             <div className="mt-6 max-w-xl space-y-4 text-lg text-encre/85">
               <p>
                 MADATERRA IMMO SERVICE &amp; TRANSPORT est une société à
@@ -52,14 +63,18 @@ export default function AProposPage() {
             </div>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-1 hover:opacity-90"
             >
               Nous écrire
-              <ArrowUpRight strokeWidth={1.5} aria-hidden="true" className="h-4 w-4" />
+              <ArrowUpRight
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
             </Link>
           </div>
 
-          <div className="relative mx-auto w-full max-w-lg">
+          <div className="relative mx-auto w-full max-w-xl animate-glisser-gauche">
             <div className="arch relative aspect-[4/5] bg-sauge-pale">
               <Image
                 src="/images/equipe.jpg"
@@ -80,8 +95,8 @@ export default function AProposPage() {
         </div>
       </section>
 
-      <section className="bg-sauge px-5 py-14 md:px-8 md:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="w-full bg-sauge px-5 py-14 md:px-8 md:py-20">
+        <div className="mx-auto w-full max-w-[90rem]">
           <SectionIntro
             surtitre="Nos engagements"
             titre="Une manière de travailler"
@@ -89,15 +104,15 @@ export default function AProposPage() {
             align="centre"
           />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {engagements.map((item) => {
+            {engagements.map((item, index) => {
               const Icone = item.icon;
               return (
                 <div
                   key={item.titre}
-                  className="group relative overflow-hidden rounded-2xl border border-sauge-pale bg-ivoire p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foret"
+                  className={`animate-monter ${["delay-100", "delay-200", "delay-300"][index]} group relative overflow-hidden rounded-2xl border border-sauge-pale bg-ivoire p-7 transition-all duration-500 hover:-translate-y-2 hover:border-foret`}
                 >
-                  <Feuille className="pointer-events-none absolute -right-8 -bottom-12 h-40 w-40 text-foret opacity-20 transition-transform duration-500 group-hover:scale-110" />
-                  <span className="relative inline-flex rounded-full bg-sauge-pale p-3 text-foret">
+                  <Feuille className="pointer-events-none absolute -right-8 -bottom-12 h-44 w-44 text-foret opacity-20 transition-transform duration-700 group-hover:scale-125 group-hover:rotate-12" />
+                  <span className="relative inline-flex rounded-full bg-sauge-pale p-3 text-foret transition-transform duration-500 group-hover:rotate-6">
                     <Icone strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   <h3 className="relative mt-5 text-xl">{item.titre}</h3>
@@ -109,8 +124,8 @@ export default function AProposPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
-        <div className="grid items-center gap-10 rounded-[2rem] border border-sauge-pale bg-ivoire p-6 md:grid-cols-2 md:p-12">
+      <section className="w-full px-5 py-14 md:px-8 md:py-20">
+        <div className="mx-auto grid w-full max-w-[90rem] items-center gap-10 rounded-[2rem] border border-sauge-pale bg-ivoire p-6 md:grid-cols-2 md:p-12">
           <div className="blob-soft relative order-2 aspect-square bg-sauge-pale md:order-1">
             <Image
               src="/images/nature.jpg"
@@ -126,12 +141,20 @@ export default function AProposPage() {
               titre="La terre, les maisons et les produits d'ici"
               texte="Notre nom résume notre attachement : Madagascar, ses biens, ses démarches et ce qu'elle produit."
             />
+            <div className="mt-8 grid grid-cols-2 gap-6 text-foret">
+              <Baobab className="flottement h-24 w-full" />
+              <Vanille className="flottement-lent h-24 w-full" />
+            </div>
             <Link
               href="/services"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-foret px-6 py-3 font-medium text-white transition-all hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-foret px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-1 hover:opacity-90"
             >
               Voir nos services
-              <ArrowUpRight strokeWidth={1.5} aria-hidden="true" className="h-4 w-4" />
+              <ArrowUpRight
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
             </Link>
           </div>
         </div>
@@ -143,10 +166,14 @@ export default function AProposPage() {
       >
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all hover:-translate-y-0.5 hover:opacity-90"
+          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-1 hover:opacity-90"
         >
           Nous contacter
-          <ArrowUpRight strokeWidth={1.5} aria-hidden="true" className="h-4 w-4" />
+          <ArrowUpRight
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
         </Link>
       </BlocAction>
     </>

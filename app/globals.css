@@ -94,7 +94,10 @@ h3 {
   .flottement,
   .flottement-lent,
   .animate-monter,
-  .animate-apparaitre {
+  .animate-apparaitre,
+  .animate-glisser-droite,
+  .animate-glisser-gauche,
+  .animate-zoom {
     animation: none;
   }
 }
@@ -126,3 +129,54 @@ h3 {
 .animate-apparaitre {
   animation: apparaitre 800ms ease-out both;
 }
+
+@keyframes glisser-droite {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glisser-gauche {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoom-doux {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-glisser-droite {
+  animation: glisser-droite 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-glisser-gauche {
+  animation: glisser-gauche 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-zoom {
+  animation: zoom-doux 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
