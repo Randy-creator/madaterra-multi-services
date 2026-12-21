@@ -1,0 +1,198 @@
+@keyframes monter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoom-lent {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes defiler-bas {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes photo-change {
+  from {
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tourner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tracer-coche {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scintiller {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.75) rotate(20deg);
+    opacity: 0.7;
+  }
+}
+
+.animate-monter,
+.entree {
+  animation: monter 800ms var(--courbe) both;
+  animation-delay: var(--delai, 0ms);
+}
+
+.zoom-lent {
+  animation: zoom-lent 2.4s var(--courbe) both;
+}
+
+/* Quand le loader est affiché, l'en-tête de page attend qu'il se lève. */
+html:not(.sans-loader) .entree {
+  animation-delay: calc(var(--delai, 0ms) + 1.9s);
+}
+
+html:not(.sans-loader) .zoom-lent {
+  animation-delay: 1.6s;
+}
+
+.apparition-page {
+  animation: fondu 500ms ease both;
+}
+
+.defile {
+  animation: defiler-bas 1.8s ease-in-out infinite;
+}
+
+.photo-change {
+  animation: photo-change 900ms var(--courbe) both;
+}
+
+.tourne {
+  display: inline-block;
+  animation: tourner 800ms linear infinite;
+}
+
+.trace-coche {
+  stroke-dasharray: 24;
+  animation: tracer-coche 600ms var(--courbe) 200ms both;
+}
+
+.etoile {
+  animation: scintiller 3.2s ease-in-out infinite;
+}
+
+.etoile-petite {
+  animation-delay: 1.1s;
+}
+
+/* Apparition au défilement, activée par la classe js-revele (voir app/layout.tsx). */
+html.js-revele [data-revele] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 900ms var(--courbe),
+    transform 900ms var(--courbe);
+}
+
+html.js-revele [data-revele-enfants] > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 800ms var(--courbe),
+    transform 800ms var(--courbe);
+}
+
+html.js-revele [data-revele-enfants] > :nth-child(2) {
+  transition-delay: 90ms;
+}
+
+html.js-revele [data-revele-enfants] > :nth-child(3) {
+  transition-delay: 180ms;
+}
+
+html.js-revele [data-revele-enfants] > :nth-child(4) {
+  transition-delay: 270ms;
+}
+
+html.js-revele [data-revele-enfants] > :nth-child(5) {
+  transition-delay: 360ms;
+}
+
+html.js-revele [data-revele-enfants] > :nth-child(6) {
+  transition-delay: 450ms;
+}
+
+html.js-revele [data-revele].est-visible,
+html.js-revele [data-revele-enfants].est-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Une fois apparu, l'élément retrouve ses propres transitions de survol. */
+html.js-revele [data-revele].fini,
+html.js-revele [data-revele-enfants].fini > * {
+  opacity: revert-layer;
+  transform: revert-layer;
+  transition: revert-layer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-monter,
+  .entree,
+  .zoom-lent,
+  .apparition-page,
+  .defile,
+  .photo-change,
+  .etoile {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+}

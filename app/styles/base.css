@@ -1,0 +1,44 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-creme);
+  background-image: url("/decor/etoiles.svg");
+  background-size: 720px 720px;
+  color: var(--color-encre);
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-sauge-pale);
+  color: var(--color-encre);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-foret);
+  outline-offset: 3px;
+}
+
+.accent {
+  color: var(--color-argile);
+}
+
+[data-hero] .accent {
+  color: var(--color-sauge-pale);
+}
+
+.voile {
+  position: absolute;
+  inset: 0;
+  background: rgb(35 36 31 / 0.42);
+}

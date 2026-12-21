@@ -1,0 +1,108 @@
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgb(213 221 203 / 0.7);
+  background: rgb(246 240 226 / 0.92);
+  color: var(--color-encre);
+  backdrop-filter: blur(12px);
+  transition:
+    background-color 400ms ease,
+    color 400ms ease,
+    border-color 400ms ease,
+    box-shadow 400ms ease;
+}
+
+.entete-barre {
+  height: var(--hauteur-entete);
+}
+
+.entete-marque {
+  color: var(--color-foret);
+}
+
+.entete-sous {
+  color: rgb(35 36 31 / 0.5);
+}
+
+.entete-menu {
+  color: var(--color-foret);
+}
+
+.entete-menu:hover {
+  background: var(--color-sauge-pale);
+}
+
+.entete[data-etat="plein"][data-defile="oui"] {
+  box-shadow: 0 10px 30px -22px rgb(35 36 31 / 0.45);
+}
+
+/* Transparent au-dessus de la photo d'en-tête de page */
+body:has([data-hero]) .entete[data-etat="auto"] {
+  border-color: rgb(255 255 255 / 0.15);
+  background: transparent;
+  color: white;
+  backdrop-filter: none;
+}
+
+body:has([data-hero]) .entete[data-etat="auto"] .entete-marque,
+body:has([data-hero]) .entete[data-etat="auto"] .entete-menu {
+  color: white;
+}
+
+body:has([data-hero]) .entete[data-etat="auto"] .entete-sous {
+  color: rgb(255 255 255 / 0.7);
+}
+
+body:has([data-hero]) .entete[data-etat="auto"] .entete-menu:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+
+/* Le flou de l'en-tête ferait de lui le bloc conteneur du menu fixe : on le retire à l'ouverture. */
+.entete[data-menu="ouvert"] {
+  backdrop-filter: none;
+  background: var(--color-creme);
+}
+
+.menu-mobile {
+  position: fixed;
+  inset: var(--hauteur-entete) 0 0;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--color-sauge-pale);
+  background: var(--color-creme);
+  color: var(--color-encre);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition:
+    opacity 400ms var(--courbe),
+    transform 500ms var(--courbe),
+    visibility 0s linear 500ms;
+}
+
+.menu-mobile[data-ouvert="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 400ms var(--courbe),
+    transform 500ms var(--courbe),
+    visibility 0s;
+}
+
+.menu-mobile-element {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 500ms var(--courbe),
+    transform 600ms var(--courbe);
+}
+
+.menu-mobile[data-ouvert="true"] .menu-mobile-element {
+  opacity: 1;
+  transform: none;
+}

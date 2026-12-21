@@ -1,0 +1,77 @@
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 5rem);
+  }
+
+  .container-etroit {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .section-site {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+}
+
+/* Chaque section reçoit un motif au trait, en alternance : courbes de niveau, baobab, soleil. */
+.section-site > .container-site {
+  position: relative;
+  z-index: 1;
+}
+
+.section-site::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.section-site:nth-of-type(3n + 1)::before {
+  top: -6rem;
+  right: -10rem;
+  width: 38rem;
+  height: 38rem;
+  background-image: url("/decor/courbes.svg");
+}
+
+.section-site:nth-of-type(3n + 2)::before {
+  bottom: -1rem;
+  left: -7rem;
+  width: 15rem;
+  height: 18.5rem;
+  background-image: url("/decor/baobab.svg");
+  background-position: bottom left;
+}
+
+.section-site:nth-of-type(3n)::before {
+  top: 50%;
+  right: -9rem;
+  width: 30rem;
+  height: 30rem;
+  transform: translateY(-50%);
+  background-image: url("/decor/soleil.svg");
+}
+
+@media (max-width: 767px) {
+  .section-site::before {
+    opacity: 0.6;
+    transform: scale(0.6);
+    transform-origin: top right;
+  }
+
+  .section-site:nth-of-type(3n + 2)::before {
+    transform-origin: bottom left;
+  }
+
+  .section-site:nth-of-type(3n)::before {
+    transform: translateY(-50%) scale(0.6);
+  }
+}

@@ -1,0 +1,20 @@
+@theme {
+  --color-creme: #f6f0e2;
+  --color-ivoire: #fcf8ee;
+  --color-sauge: #8fa68a;
+  --color-sauge-pale: #d5ddcb;
+  --color-foret: #3f5e45;
+  --color-argile: #b8551f;
+  --color-encre: #23241f;
+}
+
+@theme inline {
+  --font-titre: var(--font-grandstander), sans-serif;
+  --font-sans: var(--font-figtree), sans-serif;
+}
+
+:root {
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+  --rayon: 1.75rem;
+  --hauteur-entete: 5rem;
+}
