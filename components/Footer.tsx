@@ -10,9 +10,9 @@ const coordonnees = [
 
 export default function Footer() {
   return (
-    <footer className="bg-foret py-14 text-white md:py-20">
+    <footer className="bg-foret py-20 text-white md:py-28">
       <div className="container-site">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-creme font-titre text-lg font-bold text-foret">
@@ -23,7 +23,7 @@ export default function Footer() {
             <p className="mt-6 max-w-md text-white/85">{site.description}</p>
             <Link
               href="/contact"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
             >
               Parlons de votre projet
               <ArrowUpRight

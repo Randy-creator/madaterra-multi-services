@@ -21,13 +21,13 @@ const mentions = [
 
 export default function MentionsLegalesPage() {
   return (
-    <section className="py-14 md:py-20">
+    <section className="py-20 md:py-32">
       <div className="container-site max-w-4xl animate-glisser-droite">
         <span className="inline-flex rounded-full bg-sauge-pale p-3 text-foret">
           <FileText strokeWidth={1.5} aria-hidden="true" />
         </span>
-        <h1 className="mt-6 text-4xl md:text-5xl">Mentions légales</h1>
-        <p className="mt-4 max-w-2xl text-lg text-encre/85">
+        <h1 className="mt-6 text-5xl md:text-6xl">Mentions légales</h1>
+        <p className="mt-4 max-w-2xl text-xl text-encre/85">
           Informations relatives à l&apos;éditeur et à l&apos;hébergement de ce site.
         </p>
 

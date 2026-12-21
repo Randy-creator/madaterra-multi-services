@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="py-14 md:py-20">
+      <section className="py-20 md:py-32">
         <div className="container-site">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.7fr] lg:gap-16">
+          <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.7fr] lg:gap-24">
             <div className="animate-glisser-droite">
               <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foret">
                 Nos expertises
               </p>
-              <h1 className="text-4xl md:text-6xl">Nos services</h1>
-              <p className="mt-5 max-w-xl text-lg text-encre/85">
+              <h1 className="text-5xl md:text-7xl">Nos services</h1>
+              <p className="mt-5 max-w-2xl text-xl text-encre/85">
                 Quatre domaines d&apos;accompagnement pour répondre aux besoins
                 des particuliers et des professionnels.
               </p>
@@ -33,7 +33,7 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service, index) => (
               <div
                 key={service.slug}
@@ -46,7 +46,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-sauge py-14 md:py-20">
+      <section className="bg-sauge py-20 md:py-32">
         <div className="container-site">
           <SectionIntro
             surtitre="Notre méthode"
@@ -54,7 +54,7 @@ export default function ServicesPage() {
             texte="Nous cadrons la demande, expliquons les étapes et suivons la mission jusqu'à son aboutissement."
             centre
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               ["01", "Écoute", "Nous identifions votre besoin et vos contraintes."],
               ["02", "Proposition", "Nous expliquons les étapes et les informations nécessaires."],
@@ -79,7 +79,7 @@ export default function ServicesPage() {
       >
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
         >
           Nous contacter
           <ArrowUpRight

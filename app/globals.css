@@ -45,14 +45,14 @@ h3 {
 
 .container-site {
   width: 100%;
-  max-width: 80rem;
+  max-width: 88rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1.5rem;
 }
 
 @media (min-width: 768px) {
   .container-site {
-    padding-inline: 2rem;
+    padding-inline: 2.5rem;
   }
 }
 

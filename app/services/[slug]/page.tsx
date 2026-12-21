@@ -56,7 +56,7 @@ export default async function ServicePage({ params }: PageProps) {
 
   return (
     <>
-      <section className="py-14 md:py-20">
+      <section className="py-20 md:py-32">
         <div className="container-site">
           <Link
             href="/services"
@@ -66,13 +66,13 @@ export default async function ServicePage({ params }: PageProps) {
             Tous les services
           </Link>
 
-          <div className="mt-8 grid items-start gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
+          <div className="mt-8 grid items-start gap-14 lg:grid-cols-[1fr_0.9fr] lg:gap-24">
             <div className="animate-glisser-droite">
-              <h1 className="text-4xl md:text-6xl">{service.titre}</h1>
-              <p className="mt-5 max-w-xl text-lg text-encre/85">{service.resume}</p>
+              <h1 className="text-5xl md:text-7xl">{service.titre}</h1>
+              <p className="mt-5 max-w-2xl text-xl text-encre/85">{service.resume}</p>
 
               <div className="mt-8 flex items-center gap-5 rounded-2xl border border-sauge-pale bg-ivoire p-5">
-                <Illustration className="h-24 w-24 flex-none text-foret" />
+                <Illustration className="h-32 w-32 flex-none text-foret" />
                 <p className="text-sm text-encre/85">
                   Une approche locale, claire et adaptée à votre réalité.
                 </p>
@@ -101,7 +101,7 @@ export default async function ServicePage({ params }: PageProps) {
 
               <Link
                 href="/contact"
-                className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+                className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
               >
                 Demander un devis
                 <ArrowUpRight
@@ -113,7 +113,7 @@ export default async function ServicePage({ params }: PageProps) {
             </div>
 
             <div className="animate-glisser-gauche">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sauge-pale">
+              <div className="relative aspect-[5/6] overflow-hidden rounded-[2rem] bg-sauge-pale">
                 <Image
                   src={service.image}
                   alt={service.imageAlt}
@@ -128,14 +128,14 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="bg-sauge py-14 md:py-20">
+      <section className="bg-sauge py-20 md:py-32">
         <div className="container-site">
           <SectionIntro
             surtitre="Poursuivre la découverte"
             titre="Nos autres services"
             texte="D'autres métiers complémentaires pour vos projets et vos activités."
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {autres.map((item, index) => (
               <div
                 key={item.slug}
@@ -154,7 +154,7 @@ export default async function ServicePage({ params }: PageProps) {
       >
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
         >
           Nous contacter
           <ArrowUpRight

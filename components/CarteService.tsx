@@ -27,7 +27,7 @@ export default function CarteService({ service }: CarteServiceProps) {
       href={`/services/${service.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sauge-pale bg-ivoire transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foret hover:shadow-md"
     >
-      <div className="flex aspect-[5/3] items-center justify-center bg-sauge-pale/50 p-4 text-foret">
+      <div className="flex aspect-[16/10] items-center justify-center bg-sauge-pale/50 p-4 text-foret">
         <Illustration className="h-full w-full max-w-64 transition-transform duration-700 ease-out group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col p-6">

@@ -65,7 +65,7 @@ export default function Formulaire() {
       <button
         type="submit"
         disabled={enCours}
-        className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-1 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+        className="group inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-1 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
       >
         {enCours ? "Envoi..." : "Envoyer"}
         <span className="h-2 w-2 rounded-full bg-white transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />

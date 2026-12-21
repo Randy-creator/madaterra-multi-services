@@ -29,16 +29,16 @@ const engagements = [
 export default function AProposPage() {
   return (
     <>
-      <section className="py-14 md:py-20">
-        <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
+      <section className="py-20 md:py-32">
+        <div className="container-site grid items-center gap-14 lg:grid-cols-[1fr_0.9fr] lg:gap-24">
           <div className="animate-glisser-droite">
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foret">
               À propos
             </p>
-            <h1 className="text-4xl md:text-6xl">
+            <h1 className="text-5xl md:text-7xl">
               Une entreprise locale, plusieurs savoir-faire
             </h1>
-            <div className="mt-6 max-w-xl space-y-4 text-lg text-encre/85">
+            <div className="mt-6 max-w-xl space-y-4 text-xl text-encre/85">
               <p>
                 MADATERRA IMMO SERVICE &amp; TRANSPORT est une société à
                 responsabilité limitée établie à Ambohimangakely, Antananarivo.
@@ -51,7 +51,7 @@ export default function AProposPage() {
             </div>
             <Link
               href="/contact"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
             >
               Nous écrire
               <ArrowUpRight
@@ -63,7 +63,7 @@ export default function AProposPage() {
           </div>
 
           <div className="animate-glisser-gauche">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sauge-pale">
+            <div className="relative aspect-[5/6] overflow-hidden rounded-[2rem] bg-sauge-pale">
               <Image
                 src="/images/hero2.jpg"
                 alt="Paysage malgache sous une lumière chaude"
@@ -77,7 +77,7 @@ export default function AProposPage() {
         </div>
       </section>
 
-      <section className="bg-sauge py-14 md:py-20">
+      <section className="bg-sauge py-20 md:py-32">
         <div className="container-site">
           <SectionIntro
             surtitre="Nos engagements"
@@ -85,7 +85,7 @@ export default function AProposPage() {
             texte="Des principes simples qui guident nos missions au quotidien."
             centre
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {engagements.map((item, index) => (
               <div
                 key={item.titre}
@@ -102,8 +102,8 @@ export default function AProposPage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
-        <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+      <section className="py-20 md:py-32">
+        <div className="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
           <div className="animate-glisser-droite rounded-[2rem] bg-sauge-pale p-6 text-foret">
             <ReseauMadagascar className="h-full w-full" />
           </div>
@@ -129,7 +129,7 @@ export default function AProposPage() {
             </div>
             <Link
               href="/services"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-foret px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-foret px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
             >
               Voir nos services
               <ArrowUpRight
@@ -148,7 +148,7 @@ export default function AProposPage() {
       >
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-7 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
         >
           Nous contacter
           <ArrowUpRight

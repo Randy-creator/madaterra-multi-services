@@ -24,14 +24,14 @@ const sujets = [
 
 export default function ContactPage() {
   return (
-    <section className="flex min-h-[calc(100svh-7rem)] items-center py-14 md:py-20">
-      <div className="container-site grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+    <section className="flex min-h-[calc(100svh-7rem)] items-center py-20 md:py-32">
+      <div className="container-site grid items-start gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         <div className="animate-glisser-droite">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foret">
             Contact
           </p>
-          <h1 className="text-4xl md:text-6xl">Nous contacter</h1>
-          <p className="mt-5 max-w-md text-lg text-encre/85">
+          <h1 className="text-5xl md:text-7xl">Nous contacter</h1>
+          <p className="mt-5 max-w-xl text-xl text-encre/85">
             Décrivez votre besoin. Nous vous répondons avec les informations
             utiles pour avancer.
           </p>
@@ -85,7 +85,7 @@ export default function ContactPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-foret">
             Formulaire
           </p>
-          <h2 className="mt-3 text-3xl md:text-4xl">Envoyer un message</h2>
+          <h2 className="mt-3 text-4xl md:text-5xl">Envoyer un message</h2>
           <p className="mt-3 text-encre/85">
             Renseignez vos coordonnées et votre demande.
           </p>

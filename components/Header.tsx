@@ -14,7 +14,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-2 z-40 w-full px-2 md:top-4 md:px-4">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-sauge-pale bg-creme/95 px-3 py-2 shadow-sm backdrop-blur-md transition-all duration-500 md:px-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-sauge-pale bg-creme/95 px-3 py-2 shadow-sm backdrop-blur-md transition-all duration-500 md:px-4">
         <Link href="/" className="group flex items-center gap-3" onClick={fermer}>
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foret font-titre text-lg font-bold text-white transition-transform duration-500 group-hover:rotate-6">
             M
@@ -76,7 +76,7 @@ export default function Header() {
 
       <div
         id="navigation-mobile"
-        className={`mx-auto mt-2 max-w-5xl overflow-hidden rounded-[1.5rem] border border-sauge-pale bg-ivoire transition-all duration-500 ease-out md:hidden ${
+        className={`mx-auto mt-2 max-w-6xl overflow-hidden rounded-[1.5rem] border border-sauge-pale bg-ivoire transition-all duration-500 ease-out md:hidden ${
           ouvert ? "max-h-96 opacity-100" : "max-h-0 border-transparent opacity-0"
         }`}
       >
