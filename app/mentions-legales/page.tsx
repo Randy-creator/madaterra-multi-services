@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { FileText } from "lucide-react";
-import { site } from "@/lib/site";
+import { site } from "@/lib/contenu/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -15,35 +14,27 @@ const mentions = [
   ["Hébergeur", "Vercel Inc."],
   [
     "Données personnelles",
-    "Les informations envoyées par le formulaire servent uniquement à répondre à votre demande.",
+    "Les informations envoyées par les formulaires de contact et de devis sont transmises par e-mail à MADATERRA et servent uniquement à répondre à votre demande. Elles ne sont ni revendues ni utilisées à d'autres fins. Pour toute demande de rectification ou de suppression, contactez-nous.",
+  ],
+  [
+    "Crédits photo",
+    "Photographies publiées sur Unsplash : Sitraka Mamy Tantely Andriamialijaona (hautes terres, centre d'Antananarivo), Brent Ninaber (maisons d'Antananarivo), Rafael Peier (route des baobabs), Elle Leontiev (zébus sur la piste des baobabs), Noah Grossenbacher (baobabs au crépuscule), Sandy Ravaloniaina (récolte du riz, Rova, rizière).",
   ],
 ];
 
 export default function MentionsLegalesPage() {
   return (
-    <section className="section-site">
-      <div className="container-site animate-glisser-droite">
-        <span className="inline-flex rounded-2xl bg-sauge-pale p-3 text-foret">
-          <FileText strokeWidth={1.5} aria-hidden="true" />
-        </span>
-        <p className="surtitre mt-6">Informations légales</p>
-        <h1 className="mt-3 text-4xl md:text-6xl">Mentions légales</h1>
-        <p className="mt-5 max-w-xl text-lg text-encre/85">
-          Informations relatives à l&apos;éditeur et à l&apos;hébergement de ce site.
-        </p>
-
-        <dl className="panneau mt-10 divide-y divide-sauge-pale px-6 md:px-10">
-          {mentions.map(([titre, valeur]) => (
-            <div
-              key={titre}
-              className="grid gap-2 py-6 transition-transform duration-500 hover:translate-x-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8"
-            >
-              <dt className="font-titre text-xl font-bold">{titre}</dt>
-              <dd className="text-encre/85">{valeur}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <section className="container-etroit pt-12 pb-20 md:pt-20 md:pb-28">
+      <p className="surtitre">Informations légales</p>
+      <h1 className="mt-5 text-4xl md:text-6xl">Mentions légales</h1>
+      <dl className="mt-12 divide-y divide-sauge-pale border-y border-sauge-pale">
+        {mentions.map(([titre, valeur]) => (
+          <div key={titre} className="grid gap-2 py-6 md:grid-cols-[16rem_1fr] md:gap-8">
+            <dt className="font-titre text-lg font-bold">{titre}</dt>
+            <dd className="text-encre/80">{valeur}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

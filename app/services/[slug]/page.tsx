@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Check } from "lucide-react";
-import CarteService from "@/components/CarteService";
-import { BlocAction, SectionIntro } from "@/components/Decorations";
-import {
-  DossiersNumeriques,
-  ImmobilierConnecte,
-  LogistiqueRoute,
-  ProduitsReseau,
-} from "@/components/Illustrations";
-import { getServiceBySlug, services } from "@/lib/services";
+import { ClipboardList, Info, Lightbulb } from "lucide-react";
+import Etapes from "@/components/sections/Etapes";
+import HeroPhoto from "@/components/sections/HeroPhoto";
+import { Section, SectionIntro } from "@/components/sections/Section";
+import CarteService from "@/components/services/CarteService";
+import Fleche from "@/components/ui/Fleche";
+import ListeCoches from "@/components/ui/ListeCoches";
+import Pastille from "@/components/ui/Pastille";
+import { getServiceBySlug, services } from "@/lib/contenu/services";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
-
-const illustrations: Record<string, typeof ImmobilierConnecte> = {
-  immobilier: ImmobilierConnecte,
-  "assistance-administrative": DossiersNumeriques,
-  "transport-logistique": LogistiqueRoute,
-  "produits-locaux": ProduitsReseau,
-};
-
-const delais = ["delay-100", "delay-200", "delay-300", "delay-400", "delay-500"];
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -52,112 +41,97 @@ export default async function ServicePage({ params }: PageProps) {
     notFound();
   }
 
-  const Illustration = illustrations[service.slug] ?? ImmobilierConnecte;
-  const Icone = service.icone;
-  const autres = services.filter((item) => item.slug !== service.slug).slice(0, 3);
+  const index = services.findIndex((item) => item.slug === service.slug);
+  const autres = services.filter((item) => item.slug !== service.slug);
 
   return (
     <>
-      <section className="section-site">
-        <div className="container-site">
-          <Link href="/services" className="etiquette group">
-            <Icone strokeWidth={1.5} aria-hidden="true" className="h-4 w-4" />
-            <span className="transition-transform duration-300 group-hover:-translate-x-1">
-              Tous les services
-            </span>
-          </Link>
-
-          <div className="mt-10 grid items-start gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-            <div className="animate-glisser-droite">
-              <h1 className="text-4xl md:text-6xl">{service.titre}</h1>
-              <p className="mt-6 max-w-xl text-lg text-encre/85">{service.resume}</p>
-
-              <div className="carte carte-horizontal mt-8 gap-5 p-5">
-                <span className="carte-interne flex h-24 w-24 flex-none items-center justify-center p-3 text-foret">
-                  <Illustration className="h-full w-full" />
-                </span>
-                <p className="text-sm text-encre/85">
-                  Une approche locale, claire et adaptée à votre réalité.
-                </p>
-              </div>
-
-              <h2 className="mt-10 text-xl">Ce que nous prenons en charge</h2>
-              <ul className="carte mt-5 divide-y divide-sauge-pale p-2">
-                {service.prestations.map((prestation, index) => (
-                  <li
-                    key={prestation}
-                    className={`animate-monter ${delais[index] ?? ""} flex items-center gap-3 px-4 py-3`}
-                  >
-                    <span className="point-puce">
-                      <Check strokeWidth={1.5} aria-hidden="true" className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="text-encre/90">{prestation}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {service.note ? (
-                <p className="carte-interne mt-6 p-4 text-sm text-encre/85">
-                  {service.note}
-                </p>
-              ) : null}
-
-              <Link href="/contact" className="bouton bouton-primaire group mt-8">
-                Demander un devis
-                <ArrowUpRight
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                  className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
-                />
-              </Link>
-            </div>
-
-            <div className="animate-glisser-gauche">
-              <div className="arch relative aspect-[4/5] bg-sauge-pale shadow-sm">
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover transition-transform duration-700 ease-out hover:scale-105"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="surface-pointillee section-site bg-sauge">
-        <div className="container-site">
-          <SectionIntro
-            surtitre="Poursuivre la découverte"
-            titre="Nos autres services"
-            texte="D'autres métiers complémentaires pour vos projets et vos activités."
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {autres.map((item, index) => (
-              <div key={item.slug} className={`animate-monter ${delais[index]}`}>
-                <CarteService service={item} index={index} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <BlocAction
-        titre="Parlons de votre projet"
-        texte="Décrivez votre besoin. Nous revenons vers vous avec des pistes concrètes."
+      <HeroPhoto
+        image={service.image}
+        imageAlt={service.imageAlt}
+        cadrage={service.cadrage}
+        hauteur="min-h-[85svh]"
+        ariane={[
+          { href: "/", label: "Accueil" },
+          { href: "/services", label: "Services" },
+          { label: service.titre },
+        ]}
+        surtitre={`Service 0${index + 1}`}
+        titre={service.titre}
+        texte={service.description}
       >
-        <Link href="/contact" className="bouton bouton-clair group">
-          Nous contacter
-          <ArrowUpRight
-            strokeWidth={1.5}
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
-          />
+        <Link href={`/devis#service=${service.slug}`} className="bouton bouton-primaire group">
+          Demander un devis
+          <Fleche />
         </Link>
-      </BlocAction>
+        <Link href="/services" className="bouton bouton-contour-clair">
+          Tous les services
+        </Link>
+      </HeroPhoto>
+
+      <Section>
+        <SectionIntro
+          surtitre="Prestations"
+          titre="Ce que nous prenons en charge"
+          texte={`Pour : ${service.publics.join(", ").toLowerCase()}.`}
+        />
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-revele-enfants>
+          {service.prestations.map((prestation, position) => (
+            <li key={prestation} className="bloc bloc-anime">
+              <span className="numero">0{position + 1}</span>
+              <p className="mt-4 font-titre text-xl leading-snug font-bold">{prestation}</p>
+            </li>
+          ))}
+        </ul>
+        {service.note ? (
+          <p className="mt-6 flex gap-3 text-sm text-encre/70">
+            <Info strokeWidth={1.5} aria-hidden="true" className="h-5 w-5 flex-none text-foret" />
+            {service.note}
+          </p>
+        ) : null}
+      </Section>
+
+      <Section>
+        <div className="grid gap-4 lg:grid-cols-2" data-revele-enfants>
+          <div className="bloc">
+            <Pastille icone={Lightbulb} />
+            <h2 className="mt-8 text-2xl md:text-3xl">Vous vous reconnaissez ?</h2>
+            <ul className="mt-6 space-y-3 text-lg text-encre/80">
+              {service.situations.map((situation) => (
+                <li key={situation}>— {situation}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="bloc">
+            <Pastille icone={ClipboardList} />
+            <h2 className="mt-8 text-2xl md:text-3xl">Pour bien préparer votre demande</h2>
+            <div className="mt-6">
+              <ListeCoches elements={service.preparer} />
+            </div>
+            <Link href={`/devis#service=${service.slug}`} className="bouton bouton-primaire mt-8">
+              Décrire mon besoin
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <SectionIntro surtitre="Comment ça se passe" titre="Un accompagnement en trois temps" />
+        <Etapes />
+      </Section>
+
+      <Section>
+        <SectionIntro
+          surtitre="Nos autres services"
+          titre="Des métiers complémentaires"
+          action={{ href: "/services", label: "Tous les services" }}
+        />
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {autres.map((item) => (
+            <CarteService key={item.slug} service={item} index={services.indexOf(item)} />
+          ))}
+        </div>
+      </Section>
     </>
   );
 }

@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
-import { BlocAction, SectionIntro } from "@/components/Decorations";
-import { ReseauMadagascar } from "@/components/Illustrations";
+import { HandHeart } from "lucide-react";
+import Galerie from "@/components/a-propos/Galerie";
+import Manifeste from "@/components/a-propos/Manifeste";
+import Etapes from "@/components/sections/Etapes";
+import HeroPhoto from "@/components/sections/HeroPhoto";
+import Partage from "@/components/sections/Partage";
+import { Section, SectionIntro } from "@/components/sections/Section";
+import CarteService from "@/components/services/CarteService";
+import Fleche from "@/components/ui/Fleche";
+import Pastille from "@/components/ui/Pastille";
+import { identite, sensDuNom, valeurs } from "@/lib/contenu/a-propos";
+import { services } from "@/lib/contenu/services";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -11,146 +19,167 @@ export const metadata: Metadata = {
     "Découvrez MADATERRA, société basée à Ambohimangakely, Antananarivo, réunissant immobilier, assistance administrative, transport et produits locaux.",
 };
 
-const engagements = [
-  {
-    titre: "Une présence locale",
-    texte: "Basés à Ambohimangakely, nous connaissons le terrain et ses acteurs.",
-  },
-  {
-    titre: "Des échanges clairs",
-    texte: "Nous expliquons les étapes, les délais et les informations nécessaires.",
-  },
-  {
-    titre: "Des circuits courts",
-    texte: "Nous valorisons la collecte et la distribution de produits locaux.",
-  },
-];
-
-const ancres = [
-  "Une lecture locale des besoins et des contextes",
-  "Des relations de proximité avec nos interlocuteurs",
-  "Une attention particulière aux produits et savoir-faire d'ici",
-];
-
-const delais = ["delay-100", "delay-200", "delay-300"];
-
 export default function AProposPage() {
   return (
     <>
-      <section className="section-site">
-        <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-          <div className="animate-glisser-droite">
-            <p className="surtitre mb-4">À propos</p>
-            <h1 className="text-4xl md:text-6xl">
-              Une entreprise locale, plusieurs savoir-faire
-            </h1>
-            <div className="mt-6 max-w-xl space-y-4 text-lg text-encre/85">
-              <p>
-                MADATERRA IMMO SERVICE &amp; TRANSPORT est une société à
-                responsabilité limitée établie à Ambohimangakely, Antananarivo.
-              </p>
-              <p>
-                Elle réunit quatre métiers : l&apos;immobilier, l&apos;assistance
-                administrative, le transport et la commercialisation de produits
-                locaux, à Madagascar et à l&apos;étranger.
-              </p>
-            </div>
-            <Link href="/contact" className="bouton bouton-primaire group mt-8">
-              Nous écrire
-              <ArrowUpRight
-                strokeWidth={1.5}
+      <HeroPhoto
+        image="/images/mada/tana-rova.jpg"
+        imageAlt="Le Rova dominant la ville d'Antananarivo"
+        cadrage="object-bottom"
+        hauteur="min-h-[85svh]"
+        ariane={[{ href: "/", label: "Accueil" }, { label: "À propos" }]}
+        surtitre="À propos"
+        titre={
+          <>
+            Une entreprise locale, <span className="accent">plusieurs savoir-faire</span>
+          </>
+        }
+        texte="MADATERRA IMMO SERVICE & TRANSPORT réunit quatre métiers au service des particuliers et des professionnels, depuis Ambohimangakely, Antananarivo."
+      >
+        <Link href="/devis" className="bouton bouton-primaire">
+          Demander un devis
+        </Link>
+        <Link href="/contact" className="bouton bouton-contour-clair">
+          Nous écrire
+        </Link>
+      </HeroPhoto>
+
+      <Manifeste />
+
+      <Section>
+        <SectionIntro
+          surtitre="Notre nom"
+          titre={
+            <>
+              Pourquoi <span className="accent">« Madaterra »</span> ?
+            </>
+          }
+          texte="Un nom qui dit d'où nous venons et ce que nous faisons."
+        />
+        <ul className="mt-14 grid gap-4 md:grid-cols-3" data-revele-enfants>
+          {sensDuNom.map((item) => (
+            <li key={item.titre} className="bloc bloc-anime relative overflow-hidden">
+              <span
                 aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
+                className="pointer-events-none absolute -top-6 -right-2 font-titre text-[9rem] leading-none font-extrabold text-sauge-pale/60 select-none"
+              >
+                {item.lettre}
+              </span>
+              <p className={`relative font-titre text-5xl font-extrabold md:text-6xl ${item.couleur}`}>
+                {item.titre}
+              </p>
+              <p className="relative mt-6 text-lg text-encre/75">{item.texte}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-          <div className="animate-glisser-gauche">
-            <div className="arch relative aspect-[4/5] bg-sauge-pale shadow-sm">
-              <Image
-                src="/images/hero2.jpg"
-                alt="Paysage malgache sous une lumière chaude"
-                fill
-                priority
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover transition-transform duration-700 ease-out hover:scale-105"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="surface-pointillee section-site bg-sauge">
-        <div className="container-site">
+      <Section>
+        <Partage
+          image="/images/mada/zebus-baobabs.jpg"
+          imageAlt="Zébus et habitants sur la piste bordée de baobabs"
+          legende="Sur la piste des baobabs."
+          cadrage="object-[50%_70%]"
+          inverse
+          compact
+        >
           <SectionIntro
-            surtitre="Nos engagements"
-            titre="Une manière de travailler"
-            texte="Des principes simples qui guident nos missions au quotidien."
-            centre
+            surtitre="Nos valeurs"
+            titre={
+              <>
+                Ce qui guide <span className="accent">chacune de nos missions</span>
+              </>
+            }
           />
-          <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
-            {engagements.map((item, index) => (
-              <div key={item.titre} className={`carte animate-monter ${delais[index]} gap-4 p-6`}>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sauge-pale font-titre font-bold text-foret">
-                  {index + 1}
-                </span>
-                <h3 className="text-xl">{item.titre}</h3>
-                <p className="text-encre/85">{item.texte}</p>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2" data-revele-enfants>
+            {valeurs.map((item, index) => (
+              <li key={item.titre} className="bloc bloc-anime p-6! md:p-7!">
+                <div className="flex items-center justify-between">
+                  <Pastille icone={item.icone} />
+                  <span className="numero">0{index + 1}</span>
+                </div>
+                <h3 className="mt-5 text-xl">{item.titre}</h3>
+                <p className="mt-2 text-encre/75">{item.texte}</p>
+              </li>
+            ))}
+          </ul>
+        </Partage>
+      </Section>
+
+      <Section>
+        <SectionIntro
+          surtitre="Notre terrain"
+          titre={
+            <>
+              Madagascar, <span className="accent">notre point d&apos;ancrage</span>
+            </>
+          }
+          texte="Des hautes terres aux routes de l'île, en passant par la capitale : c'est ici que nous vivons et travaillons."
+        />
+        <Galerie />
+      </Section>
+
+      <Section>
+        <SectionIntro
+          surtitre="Nos métiers"
+          titre={
+            <>
+              Quatre savoir-faire, <span className="accent">une même exigence</span>
+            </>
+          }
+          action={{ href: "/services", label: "Tous les services" }}
+        />
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-revele-enfants>
+          {services.map((service, index) => (
+            <CarteService key={service.slug} service={service} index={index} />
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <SectionIntro
+          surtitre="Notre façon de faire"
+          titre={
+            <>
+              Un accompagnement <span className="accent">en trois temps</span>
+            </>
+          }
+          texte="Quelle que soit votre demande, la démarche reste la même."
+        />
+        <Etapes />
+      </Section>
+
+      <Section>
+        <Partage
+          image="/images/mada/recolte-riz.jpg"
+          imageAlt="Récolte du riz à la main"
+          legende="Récolte du riz, région d'Antananarivo."
+        >
+          <SectionIntro surtitre="Fiche d'identité" titre="En bref" />
+          <dl className="mt-10 divide-y divide-sauge-pale border-y border-sauge-pale">
+            {identite.map(([titre, texte]) => (
+              <div key={titre} className="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <dt className="surtitre pt-1">{titre}</dt>
+                <dd className="text-lg text-encre/85">{texte}</dd>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-site">
-        <div className="container-site">
-          <div className="panneau grid items-center gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-10">
-            <div className="carte-interne relative aspect-[4/3] animate-glisser-droite p-6 text-foret">
-              <div className="surface-pointillee absolute inset-0 opacity-40" aria-hidden="true" />
-              <ReseauMadagascar className="relative h-full w-full" />
-            </div>
-            <div className="animate-zoom">
-              <SectionIntro
-                surtitre="Notre ancrage"
-                titre="La terre, les maisons et les produits d'ici"
-                texte="Notre nom résume notre attachement : Madagascar, ses biens, ses démarches et ce qu'elle produit."
-              />
-              <ul className="liste-points mt-8">
-                {ancres.map((point) => (
-                  <li key={point} className="point">
-                    <span className="point-puce">
-                      <Check strokeWidth={1.5} aria-hidden="true" className="h-3.5 w-3.5" />
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/services" className="bouton bouton-foret group mt-8">
-                Voir nos services
-                <ArrowUpRight
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                  className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
-                />
+          </dl>
+          <div className="bloc bloc-anime mt-10 flex items-start gap-5">
+            <Pastille icone={HandHeart} />
+            <div>
+              <p className="font-titre text-xl font-bold">Travaillons ensemble</p>
+              <p className="mt-1 text-encre/75">
+                Un projet, une question ? Parlez-nous de votre besoin, même s&apos;il n&apos;est pas
+                encore précis.
+              </p>
+              <Link href="/contact" className="lien-fleche group mt-4">
+                Nous écrire
+                <Fleche />
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      <BlocAction
-        titre="Faisons connaissance"
-        texte="Présentez-nous votre projet. Nous vous répondons avec des informations adaptées à votre situation."
-      >
-        <Link href="/contact" className="bouton bouton-clair group">
-          Nous contacter
-          <ArrowUpRight
-            strokeWidth={1.5}
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
-          />
-        </Link>
-      </BlocAction>
+        </Partage>
+      </Section>
     </>
   );
 }

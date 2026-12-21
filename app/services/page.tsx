@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import CarteService from "@/components/CarteService";
-import { BlocAction, SectionIntro } from "@/components/Decorations";
-import { NuageDonnees } from "@/components/Illustrations";
-import { services } from "@/lib/services";
+import Etapes from "@/components/sections/Etapes";
+import HeroPhoto from "@/components/sections/HeroPhoto";
+import Partage from "@/components/sections/Partage";
+import { Section, SectionIntro } from "@/components/sections/Section";
+import Fleche from "@/components/ui/Fleche";
+import ListeCoches from "@/components/ui/ListeCoches";
+import Pastille from "@/components/ui/Pastille";
+import { services } from "@/lib/contenu/services";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -12,82 +15,75 @@ export const metadata: Metadata = {
     "Découvrez les services MADATERRA : immobilier, assistance administrative, transport et produits locaux.",
 };
 
-const etapes = [
-  ["01", "Écoute", "Nous identifions votre besoin et vos contraintes."],
-  ["02", "Proposition", "Nous expliquons les étapes et les informations nécessaires."],
-  ["03", "Suivi", "Nous accompagnons la mission jusqu'à la fin."],
-];
-
-const delais = ["delay-100", "delay-200", "delay-300", "delay-400"];
-
 export default function ServicesPage() {
   return (
     <>
-      <section className="section-site">
-        <div className="container-site">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.7fr] lg:gap-14">
-            <div className="animate-glisser-droite">
-              <p className="surtitre mb-4">Nos expertises</p>
-              <h1 className="text-4xl md:text-6xl">Nos services</h1>
-              <p className="mt-6 max-w-xl text-lg text-encre/85">
-                Quatre domaines d&apos;accompagnement pour répondre aux besoins
-                des particuliers et des professionnels.
-              </p>
-            </div>
-            <div className="carte-interne relative aspect-[4/3] animate-glisser-gauche p-6 text-foret">
-              <div className="surface-pointillee absolute inset-0 opacity-40" aria-hidden="true" />
-              <NuageDonnees className="relative h-full w-full" />
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {services.map((service, index) => (
-              <div key={service.slug} className={`animate-monter ${delais[index]}`}>
-                <CarteService service={service} index={index} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="surface-pointillee section-site bg-sauge">
-        <div className="container-site">
-          <SectionIntro
-            surtitre="Notre méthode"
-            titre="Du besoin à la solution"
-            texte="Nous cadrons la demande, expliquons les étapes et suivons la mission jusqu'à son aboutissement."
-            centre
-          />
-          <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
-            {etapes.map(([numero, titre, texte], index) => (
-              <div
-                key={numero}
-                className={`carte animate-monter ${delais[index]} gap-4 p-6`}
-              >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sauge-pale font-titre font-bold text-foret">
-                  {numero}
-                </span>
-                <h3 className="text-xl">{titre}</h3>
-                <p className="text-encre/85">{texte}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <BlocAction
-        titre="Votre besoin est différent ?"
-        texte="Parlons-en. Nous vous dirons si nous pouvons vous aider et quelles sont les étapes à suivre."
+      <HeroPhoto
+        image="/images/mada/zebus-baobabs.jpg"
+        imageAlt="Zébus et habitants sur la piste bordée de baobabs"
+        cadrage="object-[50%_70%]"
+        hauteur="min-h-[85svh]"
+        ariane={[{ href: "/", label: "Accueil" }, { label: "Services" }]}
+        surtitre="Nos services"
+        titre="Quatre métiers, un même soin"
+        texte="Quatre domaines d'accompagnement pour répondre aux besoins des particuliers et des professionnels, à Madagascar."
       >
-        <Link href="/contact" className="bouton bouton-clair group">
-          Nous contacter
-          <ArrowUpRight
-            strokeWidth={1.5}
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
-          />
-        </Link>
-      </BlocAction>
+        {services.map((service) => (
+          <Link
+            key={service.slug}
+            href={`#${service.slug}`}
+            className="bouton bouton-contour-clair"
+          >
+            {service.titre}
+          </Link>
+        ))}
+      </HeroPhoto>
+
+      {services.map((service, index) => (
+          <Section key={service.slug} id={service.slug}>
+            <Partage
+              image={service.image}
+              imageAlt={service.imageAlt}
+              cadrage={service.cadrage}
+              inverse={index % 2 === 1}
+            >
+              <div className="flex items-center gap-4">
+                <Pastille icone={service.icone} />
+                <span className="numero">Service 0{index + 1}</span>
+              </div>
+              <h2 className="mt-6 text-3xl md:text-5xl">{service.titre}</h2>
+              <p className="chapo mt-5">{service.description}</p>
+              <p className="surtitre mt-4">{service.publics.join(" · ")}</p>
+
+              <div className="mt-10">
+                <ListeCoches elements={service.prestations} colonnes />
+              </div>
+
+              <div className="bloc bloc-anime mt-10">
+                <p className="font-titre text-lg font-bold">Par exemple</p>
+                <ul className="mt-3 space-y-2 text-encre/75">
+                  {service.situations.map((situation) => (
+                    <li key={situation}>— {situation}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <Link href={`/services/${service.slug}`} className="lien-fleche group mt-10">
+                En savoir plus sur ce service
+                <Fleche />
+              </Link>
+            </Partage>
+          </Section>
+      ))}
+
+      <Section>
+        <SectionIntro
+          surtitre="Notre méthode"
+          titre="Du besoin à la solution"
+          texte="Nous cadrons la demande, expliquons les étapes et suivons la mission jusqu'à son aboutissement."
+        />
+        <Etapes />
+      </Section>
     </>
   );
 }
