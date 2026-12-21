@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
-import { services } from "@/lib/services";
+import { services } from "@/lib/contenu/services";
+import { site } from "@/lib/contenu/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/a-propos",
     "/contact",
+    "/devis",
     "/mentions-legales",
     ...services.map((service) => `/services/${service.slug}`),
   ];

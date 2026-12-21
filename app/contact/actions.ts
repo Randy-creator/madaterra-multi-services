@@ -1,50 +1,66 @@
 "use server";
 
-import { Resend } from "resend";
-
-export type ContactState = string;
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function getField(formData: FormData, name: string): string {
-  const value = formData.get(name);
-  return typeof value === "string" ? value.trim().slice(0, 3000) : "";
-}
+import { configEmail, envoyerCourriel } from "@/lib/email";
+import {
+  EMAIL_VALIDE,
+  MESSAGE_ECHEC,
+  MESSAGE_TROP,
+  echec,
+  estUnRobot,
+  lireChamp,
+  reussite,
+  tropDEnvois,
+  type EtatFormulaire,
+} from "@/lib/formulaires/validation";
 
 export async function envoyer(
-  _etat: ContactState,
+  _etat: EtatFormulaire,
   formData: FormData,
-): Promise<ContactState> {
-  if (formData.get("site_web")) {
-    return "Message envoyé.";
+): Promise<EtatFormulaire> {
+  const valeurs = {
+    nom: lireChamp(formData, "nom", 120),
+    email: lireChamp(formData, "email", 200),
+    telephone: lireChamp(formData, "telephone", 40),
+    sujet: lireChamp(formData, "sujet", 80),
+    message: lireChamp(formData, "message", 5000),
+  };
+
+  // Robot : on fait comme si tout s'était bien passé, sans rien envoyer.
+  if (estUnRobot(formData)) {
+    return reussite("Message envoyé.");
   }
 
-  const nom = getField(formData, "nom");
-  const email = getField(formData, "email");
-  const message = getField(formData, "message");
+  const erreurs: Record<string, string> = {};
+  if (!valeurs.nom) erreurs.nom = "Indiquez votre nom.";
+  if (!EMAIL_VALIDE.test(valeurs.email)) erreurs.email = "Indiquez une adresse e-mail valide.";
+  if (valeurs.message.length < 10) erreurs.message = "Décrivez votre demande en quelques mots.";
 
-  if (!nom || !EMAIL_PATTERN.test(email) || !message) {
-    return "Veuillez remplir tous les champs avec une adresse e-mail valide.";
+  if (Object.keys(erreurs).length) {
+    return echec("Vérifiez les champs indiqués.", valeurs, erreurs);
   }
 
-  const echec =
-    "L'envoi a échoué. Appelez-nous ou réessayez plus tard.";
-
-  const apiKey = process.env.RESEND_API_KEY;
-  const contactEmail = process.env.CONTACT_EMAIL;
-
-  if (!apiKey || !contactEmail) {
-    return echec;
+  if (await tropDEnvois()) {
+    return echec(MESSAGE_TROP, valeurs);
   }
 
-  const resend = new Resend(apiKey);
-  const { error } = await resend.emails.send({
-    from: "Site Madaterra <onboarding@resend.dev>",
-    to: contactEmail,
-    replyTo: email,
-    subject: `Demande de ${nom}`,
-    text: `Nom : ${nom}\nE-mail : ${email}\n\n${message}`,
+  const envoye = await envoyerCourriel({
+    to: configEmail().destinataires.contact,
+    replyTo: valeurs.email,
+    subject: `[Contact] ${valeurs.sujet || "Demande"} : ${valeurs.nom}`,
+    titre: "Nouveau message depuis le site",
+    intro: "Répondez directement à cet e-mail pour écrire à la personne.",
+    lignes: [
+      ["Nom", valeurs.nom],
+      ["E-mail", valeurs.email],
+      ["Téléphone", valeurs.telephone || "Non renseigné"],
+      ["Sujet", valeurs.sujet || "Non précisé"],
+    ],
+    message: valeurs.message,
   });
 
-  return error ? echec : "Message envoyé. Nous vous recontacterons.";
+  if (!envoye) {
+    return echec(MESSAGE_ECHEC, valeurs);
+  }
+
+  return reussite("Merci, votre message est bien parti. Nous revenons vers vous rapidement.");
 }

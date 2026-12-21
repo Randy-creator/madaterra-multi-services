@@ -1,80 +1,100 @@
 "use client";
 
-import { useActionState } from "react";
-import { envoyer, type ContactState } from "./actions";
+import { useActionState, useState } from "react";
+import {
+  AntiRobot,
+  Champ,
+  Confirmation,
+  PiedFormulaire,
+  aria,
+} from "@/components/formulaires/Champs";
+import { etatInitial } from "@/lib/formulaires/etat";
+import { envoyer } from "./actions";
 
-const etatInitial: ContactState = "";
+export default function Formulaire({ sujets }: { sujets: string[] }) {
+  const [cle, setCle] = useState(0);
+  return <FormulaireContact key={cle} sujets={sujets} onNouveau={() => setCle((n) => n + 1)} />;
+}
 
-export default function Formulaire() {
+function FormulaireContact({ sujets, onNouveau }: { sujets: string[]; onNouveau: () => void }) {
   const [etat, action, enCours] = useActionState(envoyer, etatInitial);
+  const v = etat.valeurs;
+
+  if (etat.statut === "envoye") {
+    return <Confirmation titre="Message envoyé" message={etat.message} onNouveau={onNouveau} />;
+  }
 
   return (
-    <form action={action} className="mt-6 grid gap-4 sm:grid-cols-2">
-      <label className="group block">
-        <span className="text-sm font-medium transition-colors duration-300 group-focus-within:text-foret">
-          Nom
-        </span>
+    <form action={action} noValidate className="relative mt-6 grid gap-5 sm:grid-cols-2">
+      <Champ nom="nom" libelle="Nom" requis erreur={etat.erreurs.nom}>
         <input
+          id="nom"
           name="nom"
           type="text"
           required
           autoComplete="name"
           className="champ"
           placeholder="Votre nom"
+          defaultValue={v.nom}
+          {...aria(etat, "nom")}
         />
-      </label>
+      </Champ>
 
-      <label className="group block">
-        <span className="text-sm font-medium transition-colors duration-300 group-focus-within:text-foret">
-          E-mail
-        </span>
+      <Champ nom="email" libelle="E-mail" requis erreur={etat.erreurs.email}>
         <input
+          id="email"
           name="email"
           type="email"
           required
           autoComplete="email"
           className="champ"
           placeholder="vous@exemple.com"
+          defaultValue={v.email}
+          {...aria(etat, "email")}
         />
-      </label>
+      </Champ>
 
-      <label className="group block sm:col-span-2">
-        <span className="text-sm font-medium transition-colors duration-300 group-focus-within:text-foret">
-          Message
-        </span>
+      <Champ nom="telephone" libelle="Téléphone">
+        <input
+          id="telephone"
+          name="telephone"
+          type="tel"
+          autoComplete="tel"
+          className="champ"
+          placeholder="Votre numéro"
+          defaultValue={v.telephone}
+        />
+      </Champ>
+
+      <Champ nom="sujet" libelle="Sujet">
+        {/* La key force React à réappliquer la valeur envoyée après un refus du serveur. */}
+        <select key={`sujet-${v.sujet ?? ""}`} id="sujet" name="sujet" className="champ" defaultValue={v.sujet ?? ""}>
+          <option value="">Choisir un service</option>
+          {sujets.map((sujet) => (
+            <option key={sujet} value={sujet}>
+              {sujet}
+            </option>
+          ))}
+          <option value="Autre demande">Autre demande</option>
+        </select>
+      </Champ>
+
+      <Champ nom="message" libelle="Message" requis large erreur={etat.erreurs.message}>
         <textarea
+          id="message"
           name="message"
           rows={6}
           required
           className="champ"
           placeholder="Décrivez votre besoin"
+          defaultValue={v.message}
+          {...aria(etat, "message")}
         />
-      </label>
+      </Champ>
 
-      <input
-        name="site_web"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="absolute left-[-9999px] h-0 w-0 opacity-0"
-      />
+      <AntiRobot />
 
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button
-          type="submit"
-          disabled={enCours}
-          className="bouton bouton-primaire group"
-        >
-          {enCours ? "Envoi..." : "Envoyer"}
-          <span
-            className="h-2 w-2 rounded-full bg-white transition-transform duration-500 group-hover:scale-150"
-            aria-hidden="true"
-          />
-        </button>
-        <p aria-live="polite" className="animate-monter min-h-6 text-sm text-encre/85">
-          {etat}
-        </p>
-      </div>
+      <PiedFormulaire etat={etat} enCours={enCours} libelle="Envoyer le message" />
     </form>
   );
 }
