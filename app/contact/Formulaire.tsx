@@ -3,18 +3,15 @@
 import { useActionState } from "react";
 import { envoyer, type ContactState } from "./actions";
 
-const champStyle =
-  "mt-2 w-full rounded-xl border border-sauge bg-ivoire px-4 py-3 text-encre placeholder:text-encre/45 transition-all duration-300 hover:border-foret focus:border-foret focus:bg-white focus:outline-none";
-
 const etatInitial: ContactState = "";
 
 export default function Formulaire() {
   const [etat, action, enCours] = useActionState(envoyer, etatInitial);
 
   return (
-    <form action={action} className="mt-8 space-y-5">
+    <form action={action} className="mt-6 grid gap-4 sm:grid-cols-2">
       <label className="group block">
-        <span className="font-medium transition-colors duration-300 group-focus-within:text-foret">
+        <span className="text-sm font-medium transition-colors duration-300 group-focus-within:text-foret">
           Nom
         </span>
         <input
@@ -22,13 +19,13 @@ export default function Formulaire() {
           type="text"
           required
           autoComplete="name"
-          className={champStyle}
+          className="champ"
           placeholder="Votre nom"
         />
       </label>
 
       <label className="group block">
-        <span className="font-medium transition-colors duration-300 group-focus-within:text-foret">
+        <span className="text-sm font-medium transition-colors duration-300 group-focus-within:text-foret">
           E-mail
         </span>
         <input
@@ -36,20 +33,20 @@ export default function Formulaire() {
           type="email"
           required
           autoComplete="email"
-          className={champStyle}
+          className="champ"
           placeholder="vous@exemple.com"
         />
       </label>
 
-      <label className="group block">
-        <span className="font-medium transition-colors duration-300 group-focus-within:text-foret">
+      <label className="group block sm:col-span-2">
+        <span className="text-sm font-medium transition-colors duration-300 group-focus-within:text-foret">
           Message
         </span>
         <textarea
           name="message"
           rows={6}
           required
-          className={champStyle}
+          className="champ"
           placeholder="Décrivez votre besoin"
         />
       </label>
@@ -62,21 +59,22 @@ export default function Formulaire() {
         className="absolute left-[-9999px] h-0 w-0 opacity-0"
       />
 
-      <button
-        type="submit"
-        disabled={enCours}
-        className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-1 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
-      >
-        {enCours ? "Envoi..." : "Envoyer"}
-        <span className="h-2 w-2 rounded-full bg-white transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
-      </button>
-
-      <p
-        aria-live="polite"
-        className="animate-apparaitre min-h-6 text-sm text-encre/85"
-      >
-        {etat}
-      </p>
+      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+        <button
+          type="submit"
+          disabled={enCours}
+          className="bouton bouton-primaire group"
+        >
+          {enCours ? "Envoi..." : "Envoyer"}
+          <span
+            className="h-2 w-2 rounded-full bg-white transition-transform duration-500 group-hover:scale-150"
+            aria-hidden="true"
+          />
+        </button>
+        <p aria-live="polite" className="animate-monter min-h-6 text-sm text-encre/85">
+          {etat}
+        </p>
+      </div>
     </form>
   );
 }

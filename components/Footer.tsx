@@ -10,21 +10,19 @@ const coordonnees = [
 
 export default function Footer() {
   return (
-    <footer className="bg-foret py-20 text-white md:py-28">
-      <div className="container-site">
-        <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="relative overflow-hidden bg-foret section-site text-white">
+      <div className="surface-pointillee pointer-events-none absolute inset-0 opacity-15" aria-hidden="true" />
+      <div className="container-site relative">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-creme font-titre text-lg font-bold text-foret">
+              <span className="flex h-11 w-11 items-center justify-center rounded-[0.9rem] bg-creme font-titre text-lg font-bold text-foret">
                 M
               </span>
               <span className="font-titre text-xl font-bold">{site.nom}</span>
             </div>
             <p className="mt-6 max-w-md text-white/85">{site.description}</p>
-            <Link
-              href="/contact"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
-            >
+            <Link href="/contact" className="bouton bouton-primaire group mt-8">
               Parlons de votre projet
               <ArrowUpRight
                 strokeWidth={1.5}
@@ -65,11 +63,9 @@ export default function Footer() {
                 const Icone = item.icon;
                 return (
                   <li key={item.label} className="flex gap-3 text-white/80">
-                    <Icone
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                      className="mt-1 h-5 w-5 flex-none text-creme"
-                    />
+                    <span className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-white/10 text-creme">
+                      <Icone strokeWidth={1.5} aria-hidden="true" className="h-4 w-4" />
+                    </span>
                     <span className="max-w-[24ch]">{item.texte}</span>
                   </li>
                 );
@@ -78,8 +74,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/20 pt-6 text-sm text-white/70">
-          <p>© {annee} {site.court}. Tous droits réservés.</p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-6 text-sm text-white/70">
+          <p>
+            © {annee} {site.court}. Tous droits réservés.
+          </p>
+          <p>Fait à Madagascar</p>
         </div>
       </div>
     </footer>

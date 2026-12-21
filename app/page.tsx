@@ -13,17 +13,25 @@ const points = [
   "Produits locaux",
 ];
 
+const engagements = [
+  "Un seul interlocuteur pour plusieurs besoins",
+  "Des démarches expliquées simplement",
+  "Un suivi à chaque étape de la mission",
+];
+
+const delais = ["delay-100", "delay-200", "delay-300", "delay-400"];
+
 export default function Accueil() {
   return (
     <>
-      <section className="flex min-h-[calc(100svh-7rem)] items-center py-16 md:py-24">
-        <div className="container-site grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+      <section className="relative overflow-hidden">
+        <div className="container-site grid items-center gap-12 py-16 md:grid-cols-[1.05fr_1fr] md:gap-14 md:py-24 lg:py-28">
           <div className="animate-glisser-droite">
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-sauge-pale bg-ivoire px-4 py-2 text-sm font-medium text-foret">
+            <p className="etiquette mb-6">
               <MapPin strokeWidth={1.5} aria-hidden="true" className="h-4 w-4" />
               Antananarivo · Madagascar
             </p>
-            <h1 className="max-w-3xl text-5xl leading-[1.06] md:text-7xl">
+            <h1 className="max-w-2xl text-4xl leading-[1.08] md:text-5xl lg:text-6xl">
               Vos biens, vos démarches et vos produits, bien accompagnés
             </h1>
             <p className="mt-6 max-w-xl text-lg text-encre/85">
@@ -32,10 +40,7 @@ export default function Accueil() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/services"
-                className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3.5 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
-              >
+              <Link href="/services" className="bouton bouton-primaire group">
                 Voir nos services
                 <ArrowUpRight
                   strokeWidth={1.5}
@@ -43,18 +48,15 @@ export default function Accueil() {
                   className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
                 />
               </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-foret px-6 py-3.5 font-medium text-foret transition-all duration-500 hover:-translate-y-0.5 hover:bg-sauge-pale"
-              >
+              <Link href="/contact" className="bouton bouton-secondaire group">
                 Nous contacter
               </Link>
             </div>
 
             <ul className="mt-10 grid gap-3 sm:grid-cols-2">
               {points.map((element) => (
-                <li key={element} className="flex items-center gap-3 text-sm text-encre/85">
-                  <span className="inline-flex h-6 w-6 flex-none items-center justify-center rounded-full bg-sauge-pale text-foret">
+                <li key={element} className="point">
+                  <span className="point-puce">
                     <Check strokeWidth={1.5} aria-hidden="true" className="h-3.5 w-3.5" />
                   </span>
                   {element}
@@ -64,20 +66,19 @@ export default function Accueil() {
           </div>
 
           <div className="relative animate-glisser-gauche">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sauge-pale">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sauge-pale shadow-sm">
               <Image
                 src="/images/hero2.jpg"
                 alt="Paysage et lumière chaude de Madagascar"
                 fill
                 priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover transition-transform duration-700 ease-out hover:scale-105"
               />
             </div>
-
-            <div className="absolute -bottom-6 left-6 w-56 rounded-2xl border border-sauge-pale bg-ivoire p-4 shadow-sm">
-              <p className="text-sm font-medium text-foret">Fait ici, pour vous</p>
-              <p className="mt-1 text-xs text-encre/75">
+            <div className="panneau absolute -bottom-6 left-5 right-5 max-w-64 p-4 md:left-8">
+              <p className="font-titre font-bold text-foret">Fait ici, pour vous</p>
+              <p className="mt-1 text-sm text-encre/80">
                 Quatre métiers, une équipe locale.
               </p>
             </div>
@@ -85,7 +86,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="surface-pointillee bg-sauge py-20 md:py-32">
+      <section className="surface-pointillee section-site bg-sauge">
         <div className="container-site">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionIntro
@@ -95,20 +96,20 @@ export default function Accueil() {
             />
             <Link
               href="/services"
-              className="group inline-flex w-fit items-center gap-2 font-medium text-foret underline-offset-4 hover:underline"
+              className="group inline-flex w-fit items-center gap-2 rounded-full border border-sauge-pale bg-ivoire px-4 py-2 text-sm font-medium text-foret transition-all duration-300 hover:border-foret hover:bg-creme"
             >
               Tout voir
               <ArrowUpRight
                 strokeWidth={1.5}
                 aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
+                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5"
               />
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {services.map((service, index) => (
-              <div key={service.slug} className={`animate-monter ${["delay-100", "delay-200", "delay-300", "delay-400"][index]}`}>
+              <div key={service.slug} className={`animate-monter ${delais[index]}`}>
                 <CarteService service={service} index={index} />
               </div>
             ))}
@@ -116,49 +117,50 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="py-20 md:py-32">
-        <div className="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
-          <div className="animate-zoom overflow-hidden rounded-[2rem] bg-sauge-pale">
-            <ReseauMadagascar className="h-full w-full p-8 text-foret" />
-          </div>
-          <div className="animate-glisser-droite">
-            <SectionIntro
-              surtitre="Notre ancrage"
-              titre="Une entreprise malgache, des usages concrets"
-              texte="Nous relions les personnes, les biens et les produits aux bonnes solutions, avec une connaissance du terrain et des attentes locales."
-            />
-            <div className="mt-8 space-y-4">
-              {[
-                "Un seul interlocuteur pour plusieurs besoins",
-                "Des démarches expliquées simplement",
-                "Un suivi à chaque étape de la mission",
-              ].map((point) => (
-                <div key={point} className="flex gap-3">
-                  <span className="mt-1 inline-flex h-6 w-6 flex-none items-center justify-center rounded-full bg-sauge-pale text-foret">
-                    <Check strokeWidth={1.5} aria-hidden="true" className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="text-encre/85">{point}</span>
-                </div>
-              ))}
+      <section className="section-site">
+        <div className="container-site">
+          <div className="panneau grid items-center gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-10">
+            <div className="animate-zoom">
+              <div className="carte-interne relative aspect-square overflow-hidden p-6">
+                <div className="surface-pointillee absolute inset-0 opacity-40" aria-hidden="true" />
+                <ReseauMadagascar className="relative h-full w-full text-foret" />
+                <span className="absolute right-5 bottom-5 rounded-full bg-ivoire px-4 py-2 text-xs font-medium text-foret shadow-sm">
+                  Ancrage local · vision connectée
+                </span>
+              </div>
             </div>
-            <Link
-              href="/a-propos"
-              className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-foret px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
-            >
-              Découvrir notre histoire
-              <ArrowUpRight
-                strokeWidth={1.5}
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
+            <div className="animate-glisser-droite">
+              <SectionIntro
+                surtitre="Notre ancrage"
+                titre="Une entreprise malgache, des usages concrets"
+                texte="Nous relions les personnes, les biens et les produits aux bonnes solutions, avec une connaissance du terrain et des attentes locales."
               />
-            </Link>
+              <ul className="liste-points mt-8">
+                {engagements.map((point) => (
+                  <li key={point} className="point">
+                    <span className="point-puce">
+                      <Check strokeWidth={1.5} aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/a-propos" className="bouton bouton-foret group mt-8">
+                Découvrir notre histoire
+                <ArrowUpRight
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-sauge py-20 md:py-32">
+      <section className="section-site bg-sauge">
         <div className="container-site">
-          <div className="grid items-center gap-10 rounded-[2rem] bg-ivoire p-6 md:grid-cols-2 md:gap-14 md:p-12">
+          <div className="panneau grid items-center gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-10">
             <div>
               <SectionIntro
                 surtitre="Sur le terrain"
@@ -167,7 +169,7 @@ export default function Accueil() {
               />
               <Link
                 href="/services/produits-locaux"
-                className="group mt-7 inline-flex items-center gap-2 rounded-xl bg-foret px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
+                className="bouton bouton-foret group mt-8"
               >
                 Découvrir ce service
                 <ArrowUpRight
@@ -194,10 +196,7 @@ export default function Accueil() {
         titre="Parlons de votre besoin"
         texte="Décrivez-nous votre projet. Nous revenons vers vous avec des pistes concrètes."
       >
-        <Link
-          href="/contact"
-          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
-        >
+        <Link href="/contact" className="bouton bouton-clair group">
           Nous écrire
           <ArrowUpRight
             strokeWidth={1.5}

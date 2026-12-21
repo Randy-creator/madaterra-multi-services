@@ -24,6 +24,8 @@ const illustrations: Record<string, typeof ImmobilierConnecte> = {
   "produits-locaux": ProduitsReseau,
 };
 
+const delais = ["delay-100", "delay-200", "delay-300", "delay-400", "delay-500"];
+
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
@@ -56,36 +58,37 @@ export default async function ServicePage({ params }: PageProps) {
 
   return (
     <>
-      <section className="py-20 md:py-32">
+      <section className="section-site">
         <div className="container-site">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 rounded-full border border-sauge-pale bg-ivoire px-4 py-2 text-sm font-medium text-foret transition-all duration-500 hover:-translate-x-1 hover:bg-sauge-pale"
-          >
+          <Link href="/services" className="etiquette group">
             <Icone strokeWidth={1.5} aria-hidden="true" className="h-4 w-4" />
-            Tous les services
+            <span className="transition-transform duration-300 group-hover:-translate-x-1">
+              Tous les services
+            </span>
           </Link>
 
-          <div className="mt-8 grid items-start gap-14 lg:grid-cols-[1fr_0.9fr] lg:gap-24">
+          <div className="mt-10 grid items-start gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
             <div className="animate-glisser-droite">
               <h1 className="text-4xl md:text-6xl">{service.titre}</h1>
-              <p className="mt-5 max-w-xl text-lg text-encre/85">{service.resume}</p>
+              <p className="mt-6 max-w-xl text-lg text-encre/85">{service.resume}</p>
 
-              <div className="mt-8 flex items-center gap-5 rounded-2xl border border-sauge-pale bg-ivoire p-5">
-                <Illustration className="h-24 w-24 flex-none text-foret" />
+              <div className="carte carte-horizontal mt-8 gap-5 p-5">
+                <span className="carte-interne flex h-24 w-24 flex-none items-center justify-center p-3 text-foret">
+                  <Illustration className="h-full w-full" />
+                </span>
                 <p className="text-sm text-encre/85">
                   Une approche locale, claire et adaptée à votre réalité.
                 </p>
               </div>
 
               <h2 className="mt-10 text-xl">Ce que nous prenons en charge</h2>
-              <ul className="mt-5 space-y-3">
+              <ul className="carte mt-5 divide-y divide-sauge-pale p-2">
                 {service.prestations.map((prestation, index) => (
                   <li
                     key={prestation}
-                    className={`animate-monter ${["delay-100", "delay-200", "delay-300", "delay-400", "delay-500"][index] ?? ""} flex gap-3`}
+                    className={`animate-monter ${delais[index] ?? ""} flex items-center gap-3 px-4 py-3`}
                   >
-                    <span className="mt-1 inline-flex h-6 w-6 flex-none items-center justify-center rounded-full bg-sauge-pale text-foret">
+                    <span className="point-puce">
                       <Check strokeWidth={1.5} aria-hidden="true" className="h-3.5 w-3.5" />
                     </span>
                     <span className="text-encre/90">{prestation}</span>
@@ -94,15 +97,12 @@ export default async function ServicePage({ params }: PageProps) {
               </ul>
 
               {service.note ? (
-                <p className="mt-7 rounded-2xl border border-sauge-pale bg-ivoire p-5 text-sm text-encre/85">
+                <p className="carte-interne mt-6 p-4 text-sm text-encre/85">
                   {service.note}
                 </p>
               ) : null}
 
-              <Link
-                href="/contact"
-                className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
-              >
+              <Link href="/contact" className="bouton bouton-primaire group mt-8">
                 Demander un devis
                 <ArrowUpRight
                   strokeWidth={1.5}
@@ -113,7 +113,7 @@ export default async function ServicePage({ params }: PageProps) {
             </div>
 
             <div className="animate-glisser-gauche">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sauge-pale">
+              <div className="arch relative aspect-[4/5] bg-sauge-pale shadow-sm">
                 <Image
                   src={service.image}
                   alt={service.imageAlt}
@@ -128,19 +128,16 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="bg-sauge py-20 md:py-32">
+      <section className="surface-pointillee section-site bg-sauge">
         <div className="container-site">
           <SectionIntro
             surtitre="Poursuivre la découverte"
             titre="Nos autres services"
             texte="D'autres métiers complémentaires pour vos projets et vos activités."
           />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {autres.map((item, index) => (
-              <div
-                key={item.slug}
-                className={`animate-monter ${["delay-100", "delay-200", "delay-300"][index]}`}
-              >
+              <div key={item.slug} className={`animate-monter ${delais[index]}`}>
                 <CarteService service={item} index={index} />
               </div>
             ))}
@@ -152,10 +149,7 @@ export default async function ServicePage({ params }: PageProps) {
         titre="Parlons de votre projet"
         texte="Décrivez votre besoin. Nous revenons vers vous avec des pistes concrètes."
       >
-        <Link
-          href="/contact"
-          className="group inline-flex items-center gap-2 rounded-xl bg-argile px-6 py-3 font-medium text-white transition-all duration-500 hover:-translate-y-0.5 hover:opacity-90"
-        >
+        <Link href="/contact" className="bouton bouton-clair group">
           Nous contacter
           <ArrowUpRight
             strokeWidth={1.5}

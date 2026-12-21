@@ -26,24 +26,30 @@ export default function CarteService({ service, index }: CarteServiceProps) {
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-sauge-pale bg-ivoire transition-all duration-500 ease-out hover:-translate-y-1 hover:border-foret hover:shadow-md"
+      className="carte carte-interactive group"
     >
-      <div className="relative flex aspect-[5/3] items-end justify-start overflow-hidden bg-sauge-pale/50 p-5 text-foret">
-        <span className="absolute top-4 left-5 font-titre text-5xl font-bold text-foret/15">
+      <div className="relative flex aspect-[5/3] items-end justify-center overflow-hidden border-b border-sauge-pale bg-creme px-5 pt-5">
+        <div className="surface-pointillee absolute inset-0 opacity-50" aria-hidden="true" />
+        <span className="absolute top-4 left-5 font-titre text-3xl font-bold text-foret/20">
           0{index + 1}
         </span>
-        <Illustration className="relative z-10 h-4/5 w-full max-w-56 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:-translate-y-1" />
+        <Illustration className="relative z-10 h-[85%] w-full max-w-52 text-foret transition-transform duration-700 ease-out group-hover:-translate-y-1" />
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl text-encre">{service.titre}</h3>
-        <p className="mt-2 flex-1 text-encre/85">{service.resume}</p>
-        <span className="mt-5 flex items-center gap-2 text-sm font-medium text-foret">
+
+      <div className="flex flex-1 flex-col gap-4 p-6">
+        <div>
+          <h3 className="text-xl leading-tight text-encre">{service.titre}</h3>
+          <p className="mt-2 text-sm text-encre/85">{service.resume}</p>
+        </div>
+        <span className="mt-auto flex items-center justify-between border-t border-sauge-pale pt-4 text-sm font-medium text-foret">
           Découvrir
-          <ArrowUpRight
-            strokeWidth={1.5}
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
-          />
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sauge-pale transition-colors duration-500 group-hover:bg-foret group-hover:text-white">
+            <ArrowUpRight
+              strokeWidth={1.5}
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </span>
         </span>
       </div>
     </Link>
