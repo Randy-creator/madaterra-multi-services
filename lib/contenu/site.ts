@@ -3,8 +3,6 @@ import { Mail, MapPin, Phone } from "lucide-react";
 export const site = {
   nom: "MADATERRA IMMO SERVICE & TRANSPORT",
   court: "MADATERRA",
-  description:
-    "Immobilier, démarches administratives, transport et produits locaux à Madagascar.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   adresse: "Lot AI 35 Bis Antanambao Ambohimangakely, Antananarivo 103",
   telephone: "À COMPLÉTER",
@@ -13,15 +11,16 @@ export const site = {
 
 export const annee = new Date().getFullYear();
 
+/* Les libellés sont dans lib/contenu/textes/. */
 export const navigation = [
-  { href: "/", label: "Accueil" },
-  { href: "/services", label: "Services" },
-  { href: "/a-propos", label: "À propos" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", cle: "accueil" },
+  { href: "/services", cle: "services" },
+  { href: "/a-propos", cle: "aPropos" },
+  { href: "/contact", cle: "contact" },
 ] as const;
 
 export const coordonnees = [
-  { libelle: "Adresse", valeur: site.adresse, icone: MapPin },
-  { libelle: "Téléphone", valeur: site.telephone, icone: Phone },
-  { libelle: "E-mail", valeur: site.email, icone: Mail },
+  { cle: "adresse", valeur: site.adresse, icone: MapPin },
+  { cle: "telephone", valeur: site.telephone, icone: Phone },
+  { cle: "email", valeur: site.email, icone: Mail },
 ] as const;
