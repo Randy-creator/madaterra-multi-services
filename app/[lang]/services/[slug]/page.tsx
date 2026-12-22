@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Lien";
 import { notFound } from "next/navigation";
 import { ClipboardList, Info, Lightbulb } from "lucide-react";
 import Etapes from "@/components/sections/Etapes";
@@ -9,38 +9,38 @@ import CarteService from "@/components/services/CarteService";
 import Fleche from "@/components/ui/Fleche";
 import ListeCoches from "@/components/ui/ListeCoches";
 import Pastille from "@/components/ui/Pastille";
-import { getServiceBySlug, services } from "@/lib/contenu/services";
-
-type PageProps = {
-  params: Promise<{ slug: string }>;
-};
+import { donneesServices } from "@/lib/contenu/services";
+import { getServices, getTextes, metadonnees } from "@/lib/i18n/serveur";
 
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  return donneesServices.map((service) => ({ slug: service.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const services = await getServices();
+  const service = services.find((item) => item.slug === slug);
 
   if (!service) {
     return {};
   }
 
-  return {
-    title: service.titre,
+  return metadonnees(`/services/${slug}`, {
+    titre: service.titre,
     description: service.resume,
-  };
+  });
 }
 
-export default async function ServicePage({ params }: PageProps) {
+export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const services = await getServices();
+  const service = services.find((item) => item.slug === slug);
 
   if (!service) {
     notFound();
   }
 
+  const t = await getTextes();
   const index = services.findIndex((item) => item.slug === service.slug);
   const autres = services.filter((item) => item.slug !== service.slug);
 
@@ -52,28 +52,28 @@ export default async function ServicePage({ params }: PageProps) {
         cadrage={service.cadrage}
         hauteur="min-h-[85svh]"
         ariane={[
-          { href: "/", label: "Accueil" },
-          { href: "/services", label: "Services" },
+          { href: "/", label: t.navigation.accueil },
+          { href: "/services", label: t.navigation.services },
           { label: service.titre },
         ]}
-        surtitre={`Service 0${index + 1}`}
+        surtitre={`${t.pageServices.numero} 0${index + 1}`}
         titre={service.titre}
         texte={service.description}
       >
         <Link href={`/devis#service=${service.slug}`} className="bouton bouton-primaire group">
-          Demander un devis
+          {t.actions.demanderDevis}
           <Fleche />
         </Link>
         <Link href="/services" className="bouton bouton-contour-clair">
-          Tous les services
+          {t.actions.tousLesServices}
         </Link>
       </HeroPhoto>
 
       <Section>
         <SectionIntro
-          surtitre="Prestations"
-          titre="Ce que nous prenons en charge"
-          texte={`Pour : ${service.publics.join(", ").toLowerCase()}.`}
+          surtitre={t.pageService.prestations.surtitre}
+          titre={t.pageService.prestations.titre}
+          texte={`${t.pageService.pour}${t.communs.deuxPoints}${service.publics.join(", ").toLowerCase()}.`}
         />
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-revele-enfants>
           {service.prestations.map((prestation, position) => (
@@ -95,7 +95,7 @@ export default async function ServicePage({ params }: PageProps) {
         <div className="grid gap-4 lg:grid-cols-2" data-revele-enfants>
           <div className="bloc">
             <Pastille icone={Lightbulb} />
-            <h2 className="mt-8 text-2xl md:text-3xl">Vous vous reconnaissez ?</h2>
+            <h2 className="mt-8 text-2xl md:text-3xl">{t.pageService.situations}</h2>
             <ul className="mt-6 space-y-3 text-lg text-encre/80">
               {service.situations.map((situation) => (
                 <li key={situation}>— {situation}</li>
@@ -104,27 +104,30 @@ export default async function ServicePage({ params }: PageProps) {
           </div>
           <div className="bloc">
             <Pastille icone={ClipboardList} />
-            <h2 className="mt-8 text-2xl md:text-3xl">Pour bien préparer votre demande</h2>
+            <h2 className="mt-8 text-2xl md:text-3xl">{t.pageService.preparer}</h2>
             <div className="mt-6">
               <ListeCoches elements={service.preparer} />
             </div>
             <Link href={`/devis#service=${service.slug}`} className="bouton bouton-primaire mt-8">
-              Décrire mon besoin
+              {t.actions.decrireBesoin}
             </Link>
           </div>
         </div>
       </Section>
 
       <Section>
-        <SectionIntro surtitre="Comment ça se passe" titre="Un accompagnement en trois temps" />
+        <SectionIntro
+          surtitre={t.pageService.methode.surtitre}
+          titre={t.pageService.methode.titre}
+        />
         <Etapes />
       </Section>
 
       <Section>
         <SectionIntro
-          surtitre="Nos autres services"
-          titre="Des métiers complémentaires"
-          action={{ href: "/services", label: "Tous les services" }}
+          surtitre={t.pageService.autres.surtitre}
+          titre={t.pageService.autres.titre}
+          action={{ href: "/services", label: t.actions.tousLesServices }}
         />
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {autres.map((item) => (
