@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { useLangue } from "@/components/layout/LangueProvider";
 import type { EtatFormulaire } from "@/lib/formulaires/etat";
 
 export function Champ({
@@ -20,6 +21,7 @@ export function Champ({
   large?: boolean;
   children: ReactNode;
 }) {
+  const { communs } = useLangue();
   return (
     <div className={`group ${large ? "sm:col-span-2" : ""}`}>
       <label
@@ -32,7 +34,7 @@ export function Champ({
             *
           </span>
         ) : (
-          <span className="font-normal text-encre/60">(facultatif)</span>
+          <span className="font-normal text-encre/60">{communs.facultatif}</span>
         )}
       </label>
       {children}
@@ -47,18 +49,20 @@ export const aria = (etat: EtatFormulaire, nom: string) =>
     ? { "aria-invalid": true as const, "aria-describedby": `${nom}-erreur` }
     : {};
 
-/* Champs invisibles anti-robot : piège + heure d'ouverture du formulaire. */
-export function AntiRobot() {
+/* Champs invisibles : langue de la page, piège anti-robot et heure d'ouverture du formulaire. */
+export function ChampsCaches() {
+  const { langue, communs } = useLangue();
   const debut = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (debut.current) debut.current.value = String(Date.now());
   }, []);
   return (
     <>
+      <input type="hidden" name="langue" value={langue} />
       <input ref={debut} type="hidden" name="debut" defaultValue="" />
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden opacity-0">
         <label>
-          Ne pas remplir
+          {communs.nePasRemplir}
           <input name="site_web" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
@@ -77,6 +81,7 @@ export function Confirmation({
   reference?: string;
   onNouveau: () => void;
 }) {
+  const { communs } = useLangue();
   const zone = useRef<HTMLDivElement>(null);
   useEffect(() => {
     zone.current?.focus();
@@ -105,13 +110,15 @@ export function Confirmation({
       <p className="mt-2 text-encre/80">{message}</p>
       {reference ? (
         <p className="mt-5 rounded-xl border border-sauge-pale bg-ivoire px-4 py-3 text-sm">
-          Votre référence : <strong className="font-titre text-base text-foret">{reference}</strong>
+          {communs.votreReference}
+          {communs.deuxPoints}
+          <strong className="font-titre text-base text-foret">{reference}</strong>
           <br />
-          <span className="text-encre/65">Rappelez-la dans vos échanges avec nous.</span>
+          <span className="text-encre/65">{communs.rappelReference}</span>
         </p>
       ) : null}
       <button type="button" onClick={onNouveau} className="bouton bouton-secondaire mt-8">
-        Envoyer une autre demande
+        {communs.autreDemande}
       </button>
     </div>
   );
@@ -136,6 +143,7 @@ export function PiedFormulaire({
   enCours: boolean;
   libelle: string;
 }) {
+  const { communs } = useLangue();
   return (
     <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
       <button type="submit" disabled={enCours} className="bouton bouton-primaire">
@@ -145,7 +153,7 @@ export function PiedFormulaire({
               aria-hidden="true"
               className="tourne h-4 w-4 rounded-full border-2 border-white/40 border-t-white"
             />
-            Envoi en cours…
+            {communs.envoiEnCours}
           </>
         ) : (
           libelle

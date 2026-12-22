@@ -1,6 +1,8 @@
 import { headers } from "next/headers";
 
+import { textes } from "@/lib/contenu/textes";
 import type { EtatFormulaire } from "@/lib/formulaires/etat";
+import { LANGUE_PAR_DEFAUT, estLangue, type Langue } from "@/lib/i18n/langues";
 
 export type { EtatFormulaire };
 
@@ -9,6 +11,24 @@ export const EMAIL_VALIDE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function lireChamp(formData: FormData, nom: string, max = 3000): string {
   const valeur = formData.get(nom);
   return typeof valeur === "string" ? valeur.trim().slice(0, max) : "";
+}
+
+/* Langue de la page d'où vient le formulaire (champ caché de ChampsCaches). */
+export function lireLangue(formData: FormData): Langue {
+  const langue = lireChamp(formData, "langue", 5);
+  return estLangue(langue) ? langue : LANGUE_PAR_DEFAUT;
+}
+
+/* Libellé correspondant à la valeur d'une liste, ou "" si la valeur n'en fait pas partie. */
+export function libelle(options: Record<string, string>, valeur: string): string {
+  return Object.hasOwn(options, valeur) ? options[valeur] : "";
+}
+
+/* Nom d'un service (ou « Plusieurs services », « Autre demande ») dans une langue. */
+export function libelleService(langue: Langue, valeur: string): string {
+  const { services, formulaireDevis } = textes[langue];
+  const titres = Object.entries(services).map(([slug, service]) => [slug, service.titre]);
+  return libelle({ ...Object.fromEntries(titres), ...formulaireDevis.autresServices }, valeur);
 }
 
 const DELAI_MINIMUM_MS = 3000;
@@ -51,11 +71,6 @@ export function referenceDevis(): string {
   }
   return `MT-${date}-${suffixe}`;
 }
-
-export const MESSAGE_ECHEC =
-  "L'envoi n'a pas abouti. Réessayez dans quelques instants ou contactez-nous directement.";
-export const MESSAGE_TROP =
-  "Vous avez envoyé plusieurs demandes en peu de temps. Merci de patienter quelques minutes.";
 
 export const reussite = (message: string, reference?: string): EtatFormulaire => ({
   statut: "envoye",

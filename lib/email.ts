@@ -13,8 +13,11 @@
    au lieu d'être envoyés (mode test). En production, l'envoi échoue proprement. */
 
 import { Resend } from "resend";
+import type { Langue } from "@/lib/i18n/langues";
 
 export type Courriel = {
+  /** Langue du contenu ("fr" par défaut). */
+  langue?: Langue;
   to: string;
   replyTo?: string;
   subject: string;
@@ -63,7 +66,7 @@ function versTexte({ titre, intro, lignes, message }: Courriel) {
     .join("\n");
 }
 
-function versHtml({ titre, intro, lignes, message }: Courriel) {
+function versHtml({ langue = "fr", titre, intro, lignes, message }: Courriel) {
   const rangees = lignes
     .map(
       ([cle, valeur]) => `
@@ -75,7 +78,7 @@ function versHtml({ titre, intro, lignes, message }: Courriel) {
     .join("");
 
   return `<!doctype html>
-<html lang="fr">
+<html lang="${langue}">
   <body style="margin:0;background:#F6F0E2;font-family:Arial,Helvetica,sans-serif;color:#23241F">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F0E2;padding:32px 12px">
       <tr><td align="center">
