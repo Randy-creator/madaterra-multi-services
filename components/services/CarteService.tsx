@@ -1,10 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Lien";
 import Fleche from "@/components/ui/Fleche";
 import Pastille from "@/components/ui/Pastille";
 import type { Service } from "@/lib/contenu/services";
+import { getTextes } from "@/lib/i18n/serveur";
 
-export default function CarteService({ service, index }: { service: Service; index: number }) {
+export default async function CarteService({ service, index }: { service: Service; index: number }) {
+  const t = await getTextes();
+
   return (
     <Link
       href={`/services/${service.slug}`}
@@ -27,7 +30,7 @@ export default function CarteService({ service, index }: { service: Service; ind
         <h3 className="mt-6 text-2xl">{service.titre}</h3>
         <p className="mt-2 flex-1 text-encre/75">{service.resume}</p>
         <span className="lien-fleche mt-6">
-          Découvrir
+          {t.carteService.decouvrir}
           <Fleche />
         </span>
       </div>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Lien";
+import Accentue from "@/components/ui/Accentue";
 import Fleche from "@/components/ui/Fleche";
 import Surtitre from "@/components/ui/Surtitre";
 
@@ -18,7 +19,8 @@ export function Section({ id, children }: SectionProps) {
 
 type SectionIntroProps = {
   surtitre: string;
-  titre: ReactNode;
+  /** *mots en couleur* entre astérisques. */
+  titre: string;
   texte?: string;
   action?: { href: string; label: string };
 };
@@ -28,7 +30,7 @@ export function SectionIntro({ surtitre, titre, texte, action }: SectionIntroPro
     <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between" data-revele>
       <div className="max-w-3xl">
         <Surtitre className="mb-4">{surtitre}</Surtitre>
-        <h2 className="text-3xl md:text-5xl">{titre}</h2>
+        <h2 className="text-3xl md:text-5xl"><Accentue texte={titre} /></h2>
         {texte ? <p className="chapo mt-5 max-w-2xl">{texte}</p> : null}
       </div>
       {action ? (

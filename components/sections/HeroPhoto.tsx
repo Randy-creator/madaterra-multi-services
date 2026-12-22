@@ -1,15 +1,18 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Lien";
 import { ChevronRight } from "lucide-react";
+import Accentue from "@/components/ui/Accentue";
 import Surtitre from "@/components/ui/Surtitre";
+import { getTextes } from "@/lib/i18n/serveur";
 
 type Ariane = { href?: string; label: string }[];
 
 type HeroPhotoProps = {
   image: string;
   imageAlt: string;
-  titre: ReactNode;
+  /** *mots en couleur* entre astérisques. */
+  titre: string;
   surtitre?: string;
   texte?: string;
   ariane?: Ariane;
@@ -60,7 +63,7 @@ export default function HeroPhoto({
           className="entree max-w-4xl text-[2.6rem] leading-[1.04] sm:text-6xl xl:text-[4.5rem] 2xl:text-[5.25rem]"
           style={delai(100)}
         >
-          {titre}
+          <Accentue texte={titre} />
         </h1>
         {texte ? (
           <p className="entree mt-7 max-w-2xl text-lg text-white/85 md:text-xl" style={delai(220)}>
@@ -82,9 +85,11 @@ export default function HeroPhoto({
   );
 }
 
-function FilAriane({ elements }: { elements: Ariane }) {
+async function FilAriane({ elements }: { elements: Ariane }) {
+  const t = await getTextes();
+
   return (
-    <nav aria-label="Fil d'Ariane" className="entree mb-8">
+    <nav aria-label={t.entete.filAriane} className="entree mb-8">
       <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">
         {elements.map((element, index) => (
           <li key={element.label} className="flex items-center gap-1.5">

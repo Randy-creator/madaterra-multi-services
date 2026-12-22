@@ -1,12 +1,15 @@
 import { ArrowRight } from "lucide-react";
 import Pastille from "@/components/ui/Pastille";
 import { etapesMethode } from "@/lib/contenu/methode";
+import { getTextes } from "@/lib/i18n/serveur";
 
-export default function Etapes() {
+export default async function Etapes() {
+  const t = (await getTextes()).methode;
+
   return (
     <ol className="mt-14 grid gap-4 md:grid-cols-3" data-revele-enfants>
       {etapesMethode.map((etape, index) => (
-        <li key={etape.titre} className="bloc bloc-anime relative">
+        <li key={etape.cle} className="bloc bloc-anime relative">
           {index < etapesMethode.length - 1 ? (
             <span
               aria-hidden="true"
@@ -19,8 +22,8 @@ export default function Etapes() {
             <Pastille icone={etape.icone} />
             <span className="numero">0{index + 1}</span>
           </div>
-          <h3 className="mt-8 text-2xl">{etape.titre}</h3>
-          <p className="mt-3 text-encre/75">{etape.texte}</p>
+          <h3 className="mt-8 text-2xl">{t[etape.cle].titre}</h3>
+          <p className="mt-3 text-encre/75">{t[etape.cle].texte}</p>
         </li>
       ))}
     </ol>

@@ -2,14 +2,20 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Lien";
 import Fleche from "@/components/ui/Fleche";
 import ListeCoches from "@/components/ui/ListeCoches";
 import Pastille from "@/components/ui/Pastille";
-import { services } from "@/lib/contenu/services";
+import { assemblerServices } from "@/lib/contenu/services";
+import type { Textes } from "@/lib/contenu/textes";
 
 /* Onglets accessibles (flèches du clavier) : liste des services à gauche, détail à droite. */
-export default function ExplorateurServices() {
+export default function ExplorateurServices({
+  textes: t,
+}: {
+  textes: Pick<Textes, "services" | "images" | "explorateur" | "actions">;
+}) {
+  const services = assemblerServices(t);
   const [actif, setActif] = useState(0);
   const onglets = useRef<(HTMLButtonElement | null)[]>([]);
   const panneau = useRef<HTMLDivElement>(null);
@@ -26,7 +32,7 @@ export default function ExplorateurServices() {
 
   return (
     <div className="mt-14 grid gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)]" data-revele>
-      <div role="tablist" aria-label="Nos services" aria-orientation="vertical" className="grid content-start gap-3">
+      <div role="tablist" aria-label={t.explorateur.titre} aria-orientation="vertical" className="grid content-start gap-3">
         {services.map((item, index) => {
           const estActif = index === actif;
           return (
@@ -65,7 +71,7 @@ export default function ExplorateurServices() {
           );
         })}
         <Link href="/services" className="lien-fleche group mt-3 px-2">
-          Voir le détail de tous les services
+          {t.explorateur.voirTout}
           <Fleche />
         </Link>
       </div>
@@ -98,7 +104,7 @@ export default function ExplorateurServices() {
             </div>
             <div className="flex flex-col">
               <div className="rounded-[1.25rem] bg-creme p-6">
-                <p className="font-titre text-lg font-bold">Par exemple</p>
+                <p className="font-titre text-lg font-bold">{t.explorateur.parExemple}</p>
                 <ul className="mt-3 space-y-2 text-encre/75">
                   {service.situations.map((situation) => (
                     <li key={situation}>— {situation}</li>
@@ -107,11 +113,11 @@ export default function ExplorateurServices() {
               </div>
               <div className="mt-6 flex flex-wrap gap-3 xl:mt-auto xl:pt-6">
                 <Link href={`/services/${service.slug}`} className="bouton bouton-foret group">
-                  Découvrir ce service
+                  {t.actions.decouvrirService}
                   <Fleche />
                 </Link>
                 <Link href={`/devis#service=${service.slug}`} className="bouton bouton-secondaire">
-                  Demander un devis
+                  {t.actions.demanderDevis}
                 </Link>
               </div>
             </div>
