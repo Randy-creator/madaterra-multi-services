@@ -1,9 +1,9 @@
-import Link from "next/link";
+import Link from "@/components/ui/Lien";
 import LogoMarque from "@/components/layout/LogoMarque";
 import Fleche from "@/components/ui/Fleche";
 import Surtitre from "@/components/ui/Surtitre";
-import { services } from "@/lib/contenu/services";
 import { annee, coordonnees, navigation, site } from "@/lib/contenu/site";
+import { getServices, getTextes } from "@/lib/i18n/serveur";
 
 const lien = "lien-pied text-white/70 hover:text-white";
 
@@ -29,7 +29,10 @@ function ColonneLiens({ titre, liens }: ColonneLiensProps) {
   );
 }
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getTextes();
+  const services = await getServices();
+
   return (
     <footer className="bg-foret text-white">
       <div className="container-site">
@@ -39,21 +42,20 @@ export default function Footer() {
         >
           <div>
             <Surtitre clair className="mb-5 text-sauge-pale">
-              Échangeons
+              {t.pied.surtitre}
             </Surtitre>
-            <h2 className="max-w-3xl text-4xl md:text-6xl">Parlons de votre projet</h2>
+            <h2 className="max-w-3xl text-4xl md:text-6xl">{t.pied.titre}</h2>
             <p className="mt-6 max-w-xl text-lg text-white/75">
-              Décrivez-nous votre besoin. Nous revenons vers vous avec des pistes concrètes et les
-              prochaines étapes.
+              {t.pied.texte}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <Link href="/devis" className="bouton bouton-primaire group">
-              Demander un devis
+              {t.actions.demanderDevis}
               <Fleche />
             </Link>
             <Link href="/services" className="bouton bouton-contour-clair">
-              Nos services
+              {t.pied.nosServices}
             </Link>
           </div>
         </div>
@@ -66,12 +68,15 @@ export default function Footer() {
               </span>
               <span className="font-titre text-xl font-bold">{site.court}</span>
             </div>
-            <p className="mt-5 max-w-xs text-white/70">{site.description}</p>
+            <p className="mt-5 max-w-xs text-white/70">{t.site.description}</p>
           </div>
 
-          <ColonneLiens titre="Navigation" liens={navigation} />
           <ColonneLiens
-            titre="Services"
+            titre={t.pied.navigation}
+            liens={navigation.map(({ href, cle }) => ({ href, label: t.navigation[cle] }))}
+          />
+          <ColonneLiens
+            titre={t.pied.services}
             liens={services.map((service) => ({
               href: `/services/${service.slug}`,
               label: service.titre,
@@ -79,11 +84,11 @@ export default function Footer() {
           />
 
           <div>
-            <p className="font-semibold">Nous joindre</p>
+            <p className="font-semibold">{t.pied.nousJoindre}</p>
             <ul className="mt-4 space-y-2.5 text-white/70">
-              {coordonnees.map(({ libelle, valeur }) => (
-                <li key={libelle}>
-                  {libelle === "Adresse" ? valeur : `${libelle} : ${valeur}`}
+              {coordonnees.map(({ cle, valeur }) => (
+                <li key={cle}>
+                  {cle === "adresse" ? valeur : `${t.coordonnees[cle]}${t.communs.deuxPoints}${valeur}`}
                 </li>
               ))}
             </ul>
@@ -95,7 +100,7 @@ export default function Footer() {
             © {annee} {site.nom}
           </p>
           <Link href="/mentions-legales" className="lien-pied hover:text-white">
-            Mentions légales et crédits photo
+            {t.pied.mentions}
           </Link>
         </div>
       </div>

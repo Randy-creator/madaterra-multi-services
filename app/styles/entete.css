@@ -106,3 +106,58 @@ body:has([data-hero]) .entete[data-etat="auto"] .entete-menu:hover {
   opacity: 1;
   transform: none;
 }
+
+/* Sélecteur de langue : reprend la couleur de l'en-tête (blanc sur photo, encre sur crème). */
+.selecteur-langue {
+  display: flex;
+  width: fit-content;
+  gap: 2px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.selecteur-langue a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+.selecteur-langue a:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.selecteur-langue a[aria-current="true"] {
+  background: var(--color-foret);
+  color: white;
+}
+
+body:has([data-hero]) .entete[data-etat="auto"] .selecteur-langue-code a[aria-current="true"] {
+  background: white;
+  color: var(--color-foret);
+}
+
+.selecteur-langue-code a {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding-inline: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.selecteur-langue-nom {
+  width: 100%;
+}
+
+.selecteur-langue-nom li {
+  flex: 1;
+}
+
+.selecteur-langue-nom a {
+  height: 2.75rem;
+  font-size: 0.9375rem;
+}
