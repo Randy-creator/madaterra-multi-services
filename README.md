@@ -218,8 +218,6 @@ madaterra/
 
 Un texte modifié dans une langue doit l'être dans les trois. Les fichiers ont la même structure : `npm run typecheck` signale un texte manquant. Dans les titres, `*les mots entre astérisques*` sont mis en couleur.
 
-> ⚠️ Le téléphone et l'e-mail affichés valent encore « À COMPLÉTER » dans `lib/contenu/site.ts`.
-
 ## Langues
 
 Le site existe en malgache (`/mg`), en français (`/fr`) et en anglais (`/en`).

@@ -5,8 +5,8 @@ export const site = {
   court: "MADATERRA",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   adresse: "Lot AI 35 Bis Antanambao Ambohimangakely, Antananarivo 103",
-  telephone: "À COMPLÉTER",
-  email: "À COMPLÉTER",
+  telephone: "033 07 190 87",
+  email: "sedranonja@gmail.com",
 } as const;
 
 export const annee = new Date().getFullYear();
