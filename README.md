@@ -152,15 +152,17 @@ Les messages et les demandes de devis sont envoyés avec Resend. Toutes les vari
 
 ```text
 madaterra/
+├── proxy.ts                  Redirige les adresses sans langue
 ├── app/                      Routes (App Router)
-│   ├── page.tsx              Accueil
-│   ├── services/             Vue d'ensemble + [slug] (une page par service)
-│   ├── a-propos/
-│   ├── contact/              Page, formulaire (client) et action serveur
-│   ├── devis/                Page, formulaire (client) et action serveur
-│   ├── mentions-legales/
-│   ├── layout.tsx            Structure commune : loader, en-tête, pied de page
-│   ├── template.tsx          Transition entre les pages
+│   ├── [lang]/               Toutes les pages, en /mg, /fr et /en
+│   │   ├── page.tsx          Accueil
+│   │   ├── services/         Vue d'ensemble + [slug] (une page par service)
+│   │   ├── a-propos/
+│   │   ├── contact/          Page, formulaire (client) et action serveur
+│   │   ├── devis/            Page, formulaire (client) et action serveur
+│   │   ├── mentions-legales/
+│   │   ├── layout.tsx        Structure commune : loader, en-tête, pied de page
+│   │   └── template.tsx      Transition entre les pages
 │   ├── sitemap.ts, robots.ts
 │   ├── globals.css           Point d'entrée des styles
 │   └── styles/               theme · base · mise-en-page · composants · entete · animations · loader
@@ -172,7 +174,8 @@ madaterra/
 │   ├── accueil/, a-propos/   Sections propres à une page
 │   └── ui/                   Petits composants : Fleche, Pastille, Surtitre, Faq, Coordonnees…
 ├── lib/
-│   ├── contenu/              Tous les textes et données du site (un fichier par page ou thème)
+│   ├── contenu/              Tous les textes et données du site (un fichier par langue dans textes/)
+│   ├── i18n/                 Langues, liens traduits, lecture des textes
 │   ├── formulaires/          État, validation et anti-spam des formulaires
 │   └── email.ts              Envoi des e-mails (Resend, mode test)
 ├── public/
@@ -208,13 +211,23 @@ madaterra/
 
 | Pour changer… | Fichier |
 | --- | --- |
-| Nom, adresse, téléphone, e-mail, menu | `lib/contenu/site.ts` |
-| Les quatre services (textes, prestations, photos) | `lib/contenu/services.ts` |
-| Les questions fréquentes | `lib/contenu/faq.ts` |
-| Les étapes de la méthode | `lib/contenu/methode.ts` |
-| Les textes de l'accueil et de la page À propos | `lib/contenu/accueil.ts`, `lib/contenu/a-propos.ts` |
+| Nom, adresse, téléphone, e-mail | `lib/contenu/site.ts` |
+| **Tous les textes**, par langue | `lib/contenu/textes/mg.ts`, `fr.ts`, `en.ts` |
+| Icônes, photos et ordre des services | `lib/contenu/services.ts` |
+| Icônes et ordre des autres listes | `lib/contenu/accueil.ts`, `a-propos.ts`, `methode.ts`, `devis.ts` |
+
+Un texte modifié dans une langue doit l'être dans les trois. Les fichiers ont la même structure : `npm run typecheck` signale un texte manquant. Dans les titres, `*les mots entre astérisques*` sont mis en couleur.
 
 > ⚠️ Le téléphone et l'e-mail affichés valent encore « À COMPLÉTER » dans `lib/contenu/site.ts`.
+
+## Langues
+
+Le site existe en malgache (`/mg`), en français (`/fr`) et en anglais (`/en`).
+
+- **Sélecteur** : `components/layout/SelecteurLangue.tsx`, dans l'en-tête (menu mobile sur téléphone). Il garde la page en cours et retient le choix un an (cookie `langue`).
+- **Adresses sans langue** (`/services`) : `proxy.ts` redirige vers la langue choisie, sinon celle du navigateur, sinon le français.
+- **Dans le code** : `getTextes()` et `getServices()` (`lib/i18n/serveur.ts`) côté serveur, textes passés en props aux composants client, liens internes avec `components/ui/Lien.tsx`.
+- **E-mails** : l'équipe reçoit tout en français, avec la langue du visiteur ; l'accusé de réception part dans la langue du client.
 
 ## Déploiement
 

@@ -50,22 +50,22 @@ Une page = **une photo sombre en haut, un contenu clair uniforme, une fin verte*
 
 ## Composants
 
-- `components/layout/` : `Header` (transparent sur photo puis crème, menu mobile plein écran), `Footer` (appel à l'action + infos), `Loader` (rideau vert, baobab qui se dessine, une fois par session), `Revelation`, `LogoMarque`.
+- `components/layout/` : `SelecteurLangue`, `LangueProvider`, `Header` (transparent sur photo puis crème, menu mobile plein écran), `Footer` (appel à l'action + infos), `Loader` (rideau vert, baobab qui se dessine, une fois par session), `Revelation`, `LogoMarque`.
 - `components/sections/` : `HeroPhoto`, `Section`, `SectionIntro`, `Partage`, `Etapes`, `CarteContact`.
 - `components/services/` : `CarteService`, `ExplorateurServices`.
 - `components/ui/` : `Etoiles`, `Surtitre`, `Pastille`, `Fleche`, `ListeCoches`, `Faq`, `Coordonnees`. Toujours les réutiliser plutôt que recopier leur balisage.
-- `components/formulaires/` : `Champ`, `AntiRobot`, `Confirmation`, `MessageErreur`, `PiedFormulaire`, `Choix`.
+- `components/formulaires/` : `Champ`, `ChampsCaches`, `Confirmation`, `MessageErreur`, `PiedFormulaire`, `Choix`.
 - Sections propres à une page : `components/accueil/`, `components/a-propos/`.
-- Textes et données : `lib/contenu/` (site, services, faq, methode, accueil, a-propos, devis). Les coordonnées s'affichent via `coordonnees` / `Coordonnees`, jamais recopiées.
+- Textes : `lib/contenu/textes/` (`mg.ts`, `fr.ts`, `en.ts`, même structure) ; jamais de texte en dur dans un composant, toujours dans les trois langues. Icônes, photos et ordre : `lib/contenu/`. Liens internes : `components/ui/Lien.tsx` (ajoute la langue). Les coordonnées s'affichent via `coordonnees` / `Coordonnees`, jamais recopiées.
 - Styles : `app/styles/` (theme, base, mise-en-page, composants, entete, animations, loader) ; les classes maison restent dans `@layer components`.
 
 ## Contenu
 
-- Chaque service (`lib/contenu/services.ts`) a : description, prestations, publics, éléments à préparer, situations d'exemple. Pas de chiffres, d'avis ni de prix inventés.
+- Chaque service (`services` dans `lib/contenu/textes/`) a : description, prestations, publics, éléments à préparer, situations d'exemple. Pas de chiffres, d'avis ni de prix inventés.
 
 ## Images
 
-- Uniquement de vraies photos de Madagascar (`public/images/mada/`), à remplacer à terme par celles de l'entreprise. Toujours `next/image`, `alt` en français, crédit dans les mentions légales. Option `cadrage` (object-position) par service si besoin.
+- Uniquement de vraies photos de Madagascar (`public/images/mada/`), à remplacer à terme par celles de l'entreprise. Toujours `next/image`, `alt` traduit (`images` dans `lib/contenu/textes/`), crédit dans les mentions légales. Option `cadrage` (object-position) par service si besoin.
 - Pas d'illustrations décoratives ni de mascotte ; seul le logo (et le baobab du loader) est dessiné.
 
 ## À ne pas faire
@@ -83,4 +83,4 @@ Affichage correct à 360 px, 768 px et 1280 px ; navigation au clavier avec focu
 
 - `/contact` (message) et `/devis` (demande de devis avec référence `MT-AAAAMMJJ-XXXX`). Les boutons « Demander un devis » mènent à `/devis` ; depuis un service : `/devis#service=<slug>` présélectionne le service.
 - Envoi via Resend (`lib/email.ts`), destinataire défini par `EMAIL_DESTINATAIRE` (voir `.env.example` et README). Sans configuration : mode test (console) en dev, message d'échec en production.
-- Champs : composants `Champ`, `AntiRobot`, `Confirmation` (`components/formulaires/Champs.tsx`). Un `<select>` ou une case qui doit garder sa valeur après une erreur reçoit une `key` dépendant de la valeur envoyée.
+- Champs : composants `Champ`, `ChampsCaches`, `Confirmation` (`components/formulaires/Champs.tsx`). Un `<select>` ou une case qui doit garder sa valeur après une erreur reçoit une `key` dépendant de la valeur envoyée.
